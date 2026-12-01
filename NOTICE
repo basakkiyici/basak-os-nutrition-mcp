@@ -1,0 +1,23 @@
+BAŞAK OS Nutrition MCP
+Copyright 2026 basakkiyici
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE). The license applies to the original
+software, documentation, and project-authored data fields in this repository. It does not apply to, and is not a
+claim of ownership over, third-party material identified below.
+
+Third-party data
+----------------
+The file src/basak_nutrition_mcp/data/foods_usda_sr_legacy_sample.json contains nutrient values and household-measure
+gram weights extracted, unmodified, from USDA FoodData Central, SR Legacy (April 2018 release):
+
+  U.S. Department of Agriculture, Agricultural Research Service, Beltsville Human Nutrition Research Center.
+  FoodData Central. https://fdc.nal.usda.gov/
+
+Those USDA data are in the public domain and published under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). No permission is required for their use; USDA requests that users
+list FoodData Central as the source. This project is not endorsed by or affiliated with USDA.
+
+Project-authored data fields in the same file (Turkish names, preparation-state text, allergen and animal-origin
+classifications, curation notes) are not USDA data, are pending dietitian review, and are covered by the Apache License.
+
+Not a medical device. See docs/PRIVACY_AND_LIMITATIONS.md.

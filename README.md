@@ -121,8 +121,13 @@ Security: [SECURITY.md](SECURITY.md).
 
 ## License
 
-**Not yet selected.** The maintainer has not finalized a license, so no license grant exists and all rights are reserved
-until one is added. See [docs/LICENSE_RECOMMENDATION.md](docs/LICENSE_RECOMMENDATION.md).
+The software, documentation and project-authored data fields are licensed under the **Apache License 2.0** ([LICENSE](LICENSE),
+[NOTICE](NOTICE)). The license applies only to this independent repository and **not** to the private BAŞAK OS application.
+
+- **Software vs. data:** USDA-derived values in the bundled dataset are public domain (CC0 1.0) and remain so; the
+  project-authored fields (names, curation tags, notes) are covered by Apache-2.0. See [docs/DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md).
+- **Trademarks:** Apache-2.0 §6 grants no trademark rights. This repository does not claim a trademark registration or any
+  exclusive right in the names "BAŞAK OS" or "BAŞAK OS Nutrition MCP".
 
 ## Relationship to BAŞAK OS
 

@@ -25,8 +25,8 @@ and regenerate from the USDA SR Legacy CSV. Allergen / animal-origin curation mu
 processed products `complete: false`.
 
 ## Pull requests
-Keep them focused, describe the source for any new method, and say what you tested. By contributing you agree your
-contribution can be distributed under the project's license (see README; to be finalized).
+Keep them focused, describe the source for any new method, and say what you tested. Under Apache-2.0 §5, contributions you submit are licensed under the project's license (Apache-2.0) unless you state otherwise.
+Only submit work you have the right to license: do not include employer-, university- or third-party-owned material.
 
 ## Conduct
 See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

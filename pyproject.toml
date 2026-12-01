@@ -8,8 +8,8 @@ version = "0.1.0"
 description = "Deterministic nutrition calculation and dietary validation tools for AI assistants, served over the Model Context Protocol."
 readme = "README.md"
 requires-python = ">=3.11"
-# NOTE: no `license` field and no LICENSE file yet. The licence (recommendation: Apache-2.0) is
-# pending the maintainer's explicit approval. Add `license = "..."` and `license-files` when decided.
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "basakkiyici" }]
 keywords = ["mcp", "model-context-protocol", "nutrition", "dietetics", "healthcare", "responsible-ai"]
 classifiers = [

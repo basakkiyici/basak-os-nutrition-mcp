@@ -3,7 +3,7 @@
 ## What is in this repository
 | Item | Origin | License / status |
 |---|---|---|
-| Source code, tests, docs | Written for this project | License **pending maintainer approval** |
+| Source code, tests, docs | Written for this project | Apache-2.0 (see LICENSE) |
 | `foods_usda_sr_legacy_sample.json` | Mechanical extract of 30 foods from USDA FoodData Central SR Legacy (April 2018 CSV release) | USDA data are public domain, CC0 1.0; citation requested and provided |
 | Allergen / animal-origin tags | Project-curated classifications (`CURATION` in the build script) | Project license; not USDA data |
 | Citations | Public bibliographic facts | n/a |
@@ -43,7 +43,7 @@ Apache-2.0 OR BSD-3-Clause (cryptography), MIT-0 (cffi), PSF-2.0 (typing_extensi
 `pip-audit` reported no known vulnerabilities at the time of checking.
 
 ## Components needing additional approval
-- **Project license** (see [LICENSE_RECOMMENDATION.md](LICENSE_RECOMMENDATION.md)): required before any publication.
+- **Project license** (see [LICENSE_RECOMMENDATION.md](LICENSE_RECOMMENDATION.md)): Apache-2.0 files are present but the choice and the copyright-holder identity require the owner's confirmation before publication.
 - **Any future data source** (national food composition tables, e.g. TürKomp or CIQUAL) must be checked for license terms
   before inclusion; many are free to use but restrict redistribution.
 - **Trademark**: "BAŞAK OS" is a private-project name; decide whether the public repository may use it and under which terms.
