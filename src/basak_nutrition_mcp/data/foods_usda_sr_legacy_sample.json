@@ -5,7 +5,8 @@
     "source": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (April 2018 release). https://fdc.nal.usda.gov/",
     "data_license": "CC0 1.0 Universal (public domain dedication) as published by USDA FDC",
     "values_basis": "per 100 g edible portion, as published; not modified",
-    "curated_fields": "allergens and animal_derived are project-curated classifications of food identity, not USDA data. Absence of a tag is not a safety guarantee.",
+    "curated_fields": "turkish_name, preparation_state, allergens, animal_derived and curation_note are project-authored (not USDA data). Allergen and animal-origin tags are classifications of food identity, all pending dietitian review. Absence of a tag is not a safety guarantee.",
+    "usda_origin_fields": "nutrients_per_100g, measures[].grams_per_unit, measures[].usda_amount, measures[].usda_gram_weight, fdc_id, fdc_description",
     "food_count": 30
   },
   "foods": [
@@ -54,6 +55,8 @@
           "volume_ml": 946.352946
         }
       ],
+      "turkish_name": "Süt, tam yağlı (%3,25 yağ)",
+      "preparation_state": "fluid, as sold (vitamin D added)",
       "allergens": {
         "contains": [
           "milk"
@@ -67,7 +70,8 @@
         ],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "cheddar_cheese",
@@ -116,6 +120,8 @@
           "usda_gram_weight": 28.0
         }
       ],
+      "turkish_name": "Çedar peyniri",
+      "preparation_state": "processed dairy product",
       "allergens": {
         "contains": [
           "milk"
@@ -129,7 +135,8 @@
         ],
         "complete": false
       },
-      "curation_note": "Processed product: rennet source and other ingredients are not specified."
+      "curation_note": "Processed product: rennet source and other ingredients are not specified.",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "egg_whole_raw",
@@ -184,6 +191,8 @@
           "usda_gram_weight": 38.0
         }
       ],
+      "turkish_name": "Yumurta, bütün, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [
           "egg"
@@ -197,7 +206,8 @@
         ],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "wheat_flour_all_purpose",
@@ -223,6 +233,8 @@
           "volume_ml": 236.5882365
         }
       ],
+      "turkish_name": "Buğday unu, çok amaçlı, zenginleştirilmiş, ağartılmış",
+      "preparation_state": "dry flour",
       "allergens": {
         "contains": [
           "wheat",
@@ -235,7 +247,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "bread_whole_wheat",
@@ -260,6 +273,8 @@
           "usda_gram_weight": 32.0
         }
       ],
+      "turkish_name": "Tam buğday ekmeği, ticari",
+      "preparation_state": "baked commercial product",
       "allergens": {
         "contains": [
           "wheat",
@@ -272,7 +287,8 @@
         "categories": [],
         "complete": false
       },
-      "curation_note": "Commercial formulations vary (e.g. soy, milk, sesame may be present)."
+      "curation_note": "Commercial formulations vary (e.g. soy, milk, sesame may be present).",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "rice_white_raw",
@@ -298,6 +314,8 @@
           "volume_ml": 236.5882365
         }
       ],
+      "turkish_name": "Pirinç, beyaz, uzun taneli, çiğ, zenginleştirilmiş",
+      "preparation_state": "raw, dry",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -307,7 +325,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "rice_white_cooked",
@@ -333,6 +352,8 @@
           "volume_ml": 236.5882365
         }
       ],
+      "turkish_name": "Pirinç, beyaz, uzun taneli, pişmiş, zenginleştirilmiş",
+      "preparation_state": "cooked, boiled (USDA record)",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -342,7 +363,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "oats_rolled_dry",
@@ -368,6 +390,8 @@
           "volume_ml": 236.5882365
         }
       ],
+      "turkish_name": "Yulaf, kuru (haşlanmamış)",
+      "preparation_state": "dry, uncooked",
       "allergens": {
         "contains": [
           "gluten"
@@ -379,7 +403,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": "Oats are listed among gluten-containing cereals in EU Regulation 1169/2011 Annex II; oat products are frequently cross-contaminated with wheat/barley."
+      "curation_note": "Oats are listed among gluten-containing cereals in EU Regulation 1169/2011 Annex II; oat products are frequently cross-contaminated with wheat/barley.",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "peanut_butter_smooth",
@@ -412,6 +437,8 @@
           "volume_ml": 236.5882365
         }
       ],
+      "turkish_name": "Fıstık ezmesi, pürüzsüz, tuzlu",
+      "preparation_state": "processed spread",
       "allergens": {
         "contains": [
           "peanut"
@@ -423,7 +450,8 @@
         "categories": [],
         "complete": false
       },
-      "curation_note": "Commercial formulations vary."
+      "curation_note": "Commercial formulations vary.",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "peanuts_raw",
@@ -449,6 +477,8 @@
           "volume_ml": 236.5882365
         }
       ],
+      "turkish_name": "Yer fıstığı, çiğ",
+      "preparation_state": "raw (all types)",
       "allergens": {
         "contains": [
           "peanut"
@@ -460,7 +490,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "almonds_raw",
@@ -515,6 +546,8 @@
           "usda_gram_weight": 1.2
         }
       ],
+      "turkish_name": "Badem, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [
           "tree_nuts"
@@ -526,7 +559,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "chicken_breast_raw",
@@ -557,6 +591,8 @@
           "usda_gram_weight": 926.0
         }
       ],
+      "turkish_name": "Tavuk göğsü, derisiz, kemiksiz, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -568,7 +604,8 @@
         ],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "beef_ground_85_raw",
@@ -586,6 +623,8 @@
         "sodium_mg": 66.0
       },
       "measures": [],
+      "turkish_name": "Sığır kıyma, %85 yağsız, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -597,7 +636,8 @@
         ],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "salmon_atlantic_farmed_raw",
@@ -622,6 +662,8 @@
           "usda_gram_weight": 198.0
         }
       ],
+      "turkish_name": "Somon, Atlantik, çiftlik, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [
           "fish"
@@ -635,7 +677,8 @@
         ],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "shrimp_raw",
@@ -672,6 +715,8 @@
           "usda_gram_weight": 28.0
         }
       ],
+      "turkish_name": "Karides, karışık türler, çiğ",
+      "preparation_state": "raw (USDA: may contain moisture-retaining additives)",
       "allergens": {
         "contains": [
           "crustaceans"
@@ -685,7 +730,8 @@
         ],
         "complete": true
       },
-      "curation_note": "USDA record notes the product may contain additives to retain moisture (sulphites are not excluded)."
+      "curation_note": "USDA record notes the product may contain additives to retain moisture (sulphites are not excluded).",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "tofu_regular_calcium_sulfate",
@@ -717,6 +763,8 @@
           "usda_gram_weight": 116.0
         }
       ],
+      "turkish_name": "Tofu, çiğ, normal, kalsiyum sülfatlı",
+      "preparation_state": "raw (unflavoured block)",
       "allergens": {
         "contains": [
           "soy"
@@ -728,7 +776,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "lentils_cooked",
@@ -761,6 +810,8 @@
           "volume_ml": 14.78676478125
         }
       ],
+      "turkish_name": "Mercimek, haşlanmış, tuzsuz",
+      "preparation_state": "cooked, boiled, no salt",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -770,7 +821,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "chickpeas_cooked",
@@ -796,6 +848,8 @@
           "volume_ml": 236.5882365
         }
       ],
+      "turkish_name": "Nohut, haşlanmış, tuzsuz",
+      "preparation_state": "cooked, boiled, no salt",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -805,7 +859,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "olive_oil",
@@ -845,6 +900,8 @@
           "volume_ml": 4.92892159375
         }
       ],
+      "turkish_name": "Zeytinyağı",
+      "preparation_state": "refined/salad or cooking oil",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -854,7 +911,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "butter_salted",
@@ -899,6 +957,8 @@
           "usda_gram_weight": 113.0
         }
       ],
+      "turkish_name": "Tereyağı, tuzlu",
+      "preparation_state": "dairy fat, salted",
       "allergens": {
         "contains": [
           "milk"
@@ -912,7 +972,8 @@
         ],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "sugar_granulated",
@@ -957,6 +1018,8 @@
           "usda_gram_weight": 2.3
         }
       ],
+      "turkish_name": "Şeker, toz (kristal)",
+      "preparation_state": "refined sugar",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -964,9 +1027,10 @@
       },
       "animal_derived": {
         "categories": [],
-        "complete": true
+        "complete": false
       },
-      "curation_note": ""
+      "curation_note": "Refining aids (e.g. bone char) cannot be determined from composition data, so origin is not marked complete.",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "honey",
@@ -1005,6 +1069,8 @@
           "usda_gram_weight": 14.0
         }
       ],
+      "turkish_name": "Bal",
+      "preparation_state": "as sold",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1016,7 +1082,8 @@
         ],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "banana_raw",
@@ -1083,6 +1150,8 @@
           "usda_gram_weight": 126.0
         }
       ],
+      "turkish_name": "Muz, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1092,7 +1161,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "apple_raw_with_skin",
@@ -1153,6 +1223,8 @@
           "usda_gram_weight": 242.0
         }
       ],
+      "turkish_name": "Elma, kabuklu, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1162,7 +1234,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "broccoli_raw",
@@ -1217,6 +1290,8 @@
           "usda_gram_weight": 148.0
         }
       ],
+      "turkish_name": "Brokoli, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1226,7 +1301,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "carrot_raw",
@@ -1299,6 +1375,8 @@
           "usda_gram_weight": 4.0
         }
       ],
+      "turkish_name": "Havuç, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1308,7 +1386,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "potato_raw",
@@ -1351,6 +1430,8 @@
           "usda_gram_weight": 170.0
         }
       ],
+      "turkish_name": "Patates, kabuklu, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1360,7 +1441,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "tomato_raw",
@@ -1457,6 +1539,8 @@
           "usda_gram_weight": 148.0
         }
       ],
+      "turkish_name": "Domates, kırmızı, olgun, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1466,7 +1550,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "spinach_raw",
@@ -1510,6 +1595,8 @@
           "usda_gram_weight": 284.0
         }
       ],
+      "turkish_name": "Ispanak, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1519,7 +1606,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     },
     {
       "food_id": "onion_raw",
@@ -1598,6 +1686,8 @@
           "usda_gram_weight": 60.0
         }
       ],
+      "turkish_name": "Soğan, çiğ",
+      "preparation_state": "raw",
       "allergens": {
         "contains": [],
         "may_contain": [],
@@ -1607,7 +1697,8 @@
         "categories": [],
         "complete": true
       },
-      "curation_note": ""
+      "curation_note": "",
+      "curation_review_status": "pending_dietitian_review"
     }
   ]
 }

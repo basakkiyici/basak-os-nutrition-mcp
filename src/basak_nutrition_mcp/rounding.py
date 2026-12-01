@@ -44,4 +44,4 @@ def round_half_up(value: float, ndigits: int) -> float:
     if not math.isfinite(value):
         raise ValueError("cannot round a non-finite value")
     quantum = Decimal(1).scaleb(-ndigits)
-    return float(Decimal(repr(value)).quantize(quantum, rounding=ROUND_HALF_UP))
+    return float(Decimal(f"{value:.12g}").quantize(quantum, rounding=ROUND_HALF_UP))

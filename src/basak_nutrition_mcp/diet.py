@@ -6,7 +6,14 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from .allergens import evaluate_allergen, item_label
+from .allergens import (
+    GLUTEN_NOTE,
+    MILK_NOTE,
+    PENDING_REVIEW_WARNING,
+    evaluate_allergen,
+    item_label,
+    uses_curated_tags,
+)
 from .common import AnimalCategory, FoodRef, FoodSource, ToolResult
 from .foods import ResolvedFood, resolve_food
 from .references import cite
@@ -122,11 +129,19 @@ def check_dietary_constraints(req: CheckDietaryConstraintsRequest) -> CheckDieta
                 items=findings,
             )
         )
+    notes = []
+    if uses_curated_tags([food for _, food in resolved]):
+        notes.append(PENDING_REVIEW_WARNING)
+    if "gluten_free" in req.patterns:
+        notes.append(GLUTEN_NOTE)
+    if "dairy_free" in req.patterns:
+        notes.append("dairy_free excludes foods of milk origin. " + MILK_NOTE)
     return CheckDietaryConstraintsResult(
         patterns=reports,
         references=cite("usda_fdc_sr_legacy", "eu_1169_2011_annex_ii"),
         warnings=[
             "Bundled animal-origin tags are project-curated classifications of food identity. "
-            "'compatible_per_provided_data' is not a certification that a product meets a diet."
+            "'compatible_per_provided_data' is not a certification that a product meets a diet.",
+            *notes,
         ],
     )

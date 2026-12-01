@@ -7,7 +7,7 @@ import math
 from typing import Annotated, Any
 
 import pytest
-from mcp.client import Client
+from mcp import Client
 from pydantic import TypeAdapter, ValidationError
 
 from basak_nutrition_mcp import __version__

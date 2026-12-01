@@ -13,14 +13,25 @@ from .rounding import KCAL_DP, round_half_up
 
 KJ_PER_KCAL = 4.184  # thermochemical calorie
 
-Equation = Literal["mifflin_st_jeor", "harris_benedict_revised_1984", "harris_benedict_original_1919"]
+Equation = Literal[
+    "mifflin_st_jeor",
+    "mifflin_st_jeor_unrounded",
+    "harris_benedict_revised_1984",
+    "harris_benedict_original_1919",
+]
 Sex = Literal["male", "female"]
 
 # equation -> {sex: (intercept, weight_coef [per kg], height_coef [per cm], age_coef [per year])}
 _COEFFICIENTS: dict[str, dict[str, tuple[float, float, float, float]]] = {
+    # Simplified sex-specific form printed in the Mifflin et al. (1990) abstract: 10, 6.25, -5, +5 / -161.
     "mifflin_st_jeor": {
         "male": (5.0, 10.0, 6.25, -5.0),
         "female": (-161.0, 10.0, 6.25, -5.0),
+    },
+    # Combined regression as published: 9.99*w + 6.25*h - 4.92*a + 166*sex(male=1) - 161  =>  male +5, female -161.
+    "mifflin_st_jeor_unrounded": {
+        "male": (5.0, 9.99, 6.25, -4.92),
+        "female": (-161.0, 9.99, 6.25, -4.92),
     },
     "harris_benedict_revised_1984": {
         "male": (88.362, 13.397, 4.799, -5.677),
@@ -33,6 +44,7 @@ _COEFFICIENTS: dict[str, dict[str, tuple[float, float, float, float]]] = {
 }
 _REFERENCE_IDS: dict[str, str] = {
     "mifflin_st_jeor": "mifflin_1990",
+    "mifflin_st_jeor_unrounded": "mifflin_1990",
     "harris_benedict_revised_1984": "roza_shizgal_1984",
     "harris_benedict_original_1919": "harris_benedict_1919",
 }
@@ -98,7 +110,7 @@ def _bmr_checked(req: BmrRequest) -> tuple[float, list[str]]:
         "Estimates only: individual resting energy expenditure can differ by hundreds of kcal/day. "
         "Equations are not reliable in pregnancy, lactation, oedema, amputation or acute illness.",
     ]
-    if req.equation == "mifflin_st_jeor" and not 19 <= req.age_years <= 78:
+    if req.equation.startswith("mifflin_st_jeor") and not 19 <= req.age_years <= 78:
         warnings.append("Age is outside the 19-78 years range of the Mifflin et al. (1990) study sample.")
     return kcal, warnings
 

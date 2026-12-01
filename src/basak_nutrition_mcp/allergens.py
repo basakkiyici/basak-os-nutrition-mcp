@@ -43,6 +43,26 @@ SAFETY_STATEMENT = (
 )
 
 
+PENDING_REVIEW_WARNING = (
+    "Allergen and animal-origin tags on bundled foods are project-curated, not USDA data, and are currently "
+    "PENDING dietitian review."
+)
+GLUTEN_NOTE = (
+    "'no_known_conflict' for gluten means only that no gluten-containing ingredient is declared in the data. It is "
+    "not evidence that a food is suitable for coeliac disease: gluten cross-contact (e.g. oats, shared equipment) "
+    "and gluten-free labelling thresholds (commonly 20 mg/kg) are not assessed."
+)
+MILK_NOTE = (
+    "The 'milk' allergen refers to milk-protein allergy. Lactose intolerance is a different condition: lactose "
+    "content is not modelled, and lactose-free dairy products still contain milk protein."
+)
+
+
+def uses_curated_tags(foods: list[ResolvedFood | None]) -> bool:
+    """True if any resolved food comes from the bundled, pending-review curation."""
+    return any(f is not None and f.curation_pending_review for f in foods)
+
+
 def evaluate_allergen(food: ResolvedFood | None, allergen: str) -> tuple[AllergenStatus, str]:
     """Status and reason for one food and one allergen. Pure and deterministic."""
     if food is None:
@@ -131,6 +151,14 @@ def check_allergens(req: CheckAllergensRequest) -> CheckAllergensResult:
             elif status in ("unknown", "insufficient_information"):
                 unresolved.append(f"{label}: {allergen}")
         reports.append(ItemAllergenReport(item=label, food=food.source if food else None, findings=findings))
+    resolved_foods = [resolve_food(ref, require_identified=False) for ref in req.items]
+    notes = []
+    if uses_curated_tags(resolved_foods):
+        notes.append(PENDING_REVIEW_WARNING)
+    if "gluten" in req.avoid or "wheat" in req.avoid:
+        notes.append(GLUTEN_NOTE)
+    if "milk" in req.avoid:
+        notes.append(MILK_NOTE)
     return CheckAllergensResult(
         overall_status=overall(statuses),
         items=reports,
@@ -139,6 +167,7 @@ def check_allergens(req: CheckAllergensRequest) -> CheckAllergensResult:
         references=cite("eu_1169_2011_annex_ii", "us_faster_act_2021", "usda_fdc_sr_legacy"),
         warnings=[
             "Bundled allergen tags are project-curated classifications of food identity, not label data; "
-            "they are not exhaustive and exclude cross-contact."
+            "they are not exhaustive and exclude cross-contact.",
+            *notes,
         ],
     )

@@ -14,7 +14,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 from .aggregate import NutrientAmounts, aggregate, to_amounts
-from .allergens import evaluate_allergen
+from .allergens import GLUTEN_NOTE, MILK_NOTE, PENDING_REVIEW_WARNING, evaluate_allergen
 from .common import (
     NUTRIENT_KEYS,
     NUTRIENT_UNITS,
@@ -242,6 +242,13 @@ def validate_meal_plan(req: MealPlanRequest) -> MealPlanResult:
     overall_status: OverallStatus = (
         "fail" if "fail" in all_status else "incomplete" if "incomplete" in all_status else "pass"
     )
+    extra: list[str] = []
+    if restriction_checks and any(r.food_curated for r in built.values()):
+        extra.append(PENDING_REVIEW_WARNING)
+    if "gluten" in req.restrictions.avoid_allergens or "gluten_free" in req.restrictions.dietary_patterns:
+        extra.append(GLUTEN_NOTE)
+    if "milk" in req.restrictions.avoid_allergens or "dairy_free" in req.restrictions.dietary_patterns:
+        extra.append(MILK_NOTE)
     return MealPlanResult(
         overall_status=overall_status,
         days=day_reports,
@@ -251,6 +258,7 @@ def validate_meal_plan(req: MealPlanRequest) -> MealPlanResult:
             "Only the targets and restrictions you supplied were checked; the tool applies no defaults or "
             "tolerances of its own and makes no clinical adequacy judgement.",
             "Missing nutrient data are never treated as zero (see incomplete_data).",
+            *extra,
         ],
     )
 

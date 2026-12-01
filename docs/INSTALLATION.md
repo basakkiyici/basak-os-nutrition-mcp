@@ -1,6 +1,6 @@
 # Installation and MCP client configuration
 
-The server is **not yet published on PyPI**. Install from a clone of the repository. Requires Python ≥ 3.10.
+The server is **not yet published on PyPI**. Install from a clone of the repository. Requires Python ≥ 3.11 (the MCP SDK documentation states Python 3.11+).
 
 ```bash
 git clone https://github.com/basakkiyici/basak-os-nutrition-mcp.git
@@ -46,9 +46,13 @@ Or commit a project-scoped `.mcp.json`:
 }
 ```
 
-> Verification status: the commands above follow the documented client configuration formats, but this release was
-> verified end-to-end only with the MCP Python SDK client over stdio (see the integration tests). Claude Desktop and
-> Claude Code were not available in the development environment, so please report any difference you observe.
+### Integration verification status (2026-12-01)
+
+| Client | Status | Evidence |
+|---|---|---|
+| MCP Python SDK client over stdio (CI + tests) | **Verified** | `tests/test_integration_stdio.py` launches the installed server as a subprocess |
+| **Claude Code 2.1.333** | **Verified (isolated config)** | A real `claude -p` session loaded the server through `--mcp-config <file> --strict-mcp-config`: server status `connected`, 11 tools exposed, `calculate_bmr` returned 1617.5 and `check_allergens` returned `known_conflicts_found` with `unknown` / `insufficient_information` items intact, and the model relayed them faithfully. The `claude mcp add` command and a project-scoped `.mcp.json` were **not** exercised (they edit client configuration), but the JSON schema is the same `mcpServers` object used above. |
+| **Claude Desktop** | **Unverified** | The app is installed on the development machine but its GUI cannot be driven by the test harness and its configuration file was deliberately not touched. The snippet above follows the documented format; please report any difference. |
 
 ## After publication (planned)
 Once released to PyPI, `uvx basak-os-nutrition-mcp` would work without cloning. This does not work today.
@@ -56,4 +60,4 @@ Once released to PyPI, `uvx basak-os-nutrition-mcp` would work without cloning. 
 ## Troubleshooting
 - *Server not appearing*: run `<ABS>/.venv/bin/basak-nutrition-mcp --version` in a terminal; if that fails the path is wrong.
 - *stdout noise*: stdio MCP servers must not print to stdout; this server does not.
-- *Python version*: `python3 --version` must be ≥ 3.10.
+- *Python version*: `python3 --version` must be ≥ 3.11; older interpreters are refused by pip.

@@ -35,33 +35,39 @@ _ALL: tuple[Citation, ...] = (
     Citation(
         id="harris_benedict_1919",
         citation="Harris JA, Benedict FG. A Biometric Study of Basal Metabolism in Man. "
-        "Carnegie Institution of Washington, Publication No. 279. 1919.",
+        "Carnegie Institution of Washington, Publication No. 279. 1919. (Equations first published in: Harris JA, "
+        "Benedict FG. A biometric study of human basal metabolism. Proc Natl Acad Sci USA. 1918;4(12):370-373. "
+        "doi:10.1073/pnas.4.12.370)",
+        url="https://archive.org/details/biometricstudyof00harruoft",
     ),
     Citation(
         id="who_bmi_2000",
         citation="World Health Organization. Obesity: preventing and managing the global epidemic. "
-        "Report of a WHO Consultation. WHO Technical Report Series 894. Geneva: WHO; 2000.",
+        "Report of a WHO Consultation. WHO Technical Report Series 894. Geneva: WHO; 2000. "
+        "(Overweight/obesity cut-offs corroborated by secondary tables; thinness sub-grades not verified "
+        "against the primary text.)",
         url="https://pubmed.ncbi.nlm.nih.gov/11234459/",
     ),
     Citation(
         id="fao_who_unu_2004",
         citation="FAO/WHO/UNU. Human energy requirements. Report of a Joint FAO/WHO/UNU Expert "
         "Consultation (Rome, 17-24 October 2001). FAO Food and Nutrition Technical Report "
-        "Series 1. Rome: FAO; 2004.",
-        url="https://www.fao.org/4/y5686e/y5686e00.htm",
+        "Series 1. Rome: FAO; 2004. (Table 5.3: classification of lifestyles by PAL.)",
+        url="https://www.fao.org/4/y5686e/y5686e07.htm",
     ),
     Citation(
         id="atwater_general_factors",
         citation="Atwater general energy conversion factors (protein 4, carbohydrate 4, fat 9 "
         "kcal/g). See FAO. Food energy: methods of analysis and conversion factors. FAO Food and "
-        "Nutrition Paper 77. Rome: FAO; 2003.",
+        "Nutrition Paper 77. Rome: FAO; 2003. (Section 3.5.1, Atwater general factor system.)",
         url="https://www.fao.org/4/y5022e/y5022e00.htm",
     ),
     Citation(
         id="iom_dri_macronutrients_2005",
         citation="Institute of Medicine. Dietary Reference Intakes for Energy, Carbohydrate, Fiber, "
         "Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids. Washington, DC: The National "
-        "Academies Press; 2005. (Acceptable Macronutrient Distribution Ranges, adults.)",
+        "Academies Press; 2005. (Acceptable Macronutrient Distribution Ranges, adults; values corroborated by "
+        "secondary sources, primary text not accessible for automated checking.)",
         url="https://www.nationalacademies.org/publications/10490",
     ),
     Citation(

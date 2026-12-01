@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from mcp.client import Client
+from mcp import Client
 
 from basak_nutrition_mcp.server import create_server
 

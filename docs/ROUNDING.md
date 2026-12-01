@@ -1,8 +1,11 @@
 # Units and rounding policy
 
-Calculations run in full double precision. Values are rounded **once**, at the output boundary, using
-**round-half-up on the shortest decimal representation** (so `2.675 → 2.68`, unlike binary-float `round()`;
-`2.5 → 3`, unlike banker's rounding). Per-item values are rounded independently, so displayed parts may differ from a
+Calculations run in double precision. Values are rounded **once**, at the output boundary, with **round-half-up applied
+after normalising to 12 significant digits**. The normalisation removes binary floating-point noise: for example the exact
+decimal tie 1058.950 is computed as `1058.9499999999998` in floating point and must still round to 1059.0. (An audit grid of
+451,968 BMR cases found 519 such errors before this normalisation and 0 after.) Double precision carries about 15-16
+significant digits, so normalising to 12 cannot move a value that is genuinely away from a tie. Hence `2.675 → 2.68` (unlike
+binary-float `round()`) and `2.5 → 3` (unlike banker's rounding). Per-item values are rounded independently, so displayed parts may differ from a
 displayed total by the last digit; totals are computed from unrounded parts.
 
 | Quantity | Unit | Decimals |

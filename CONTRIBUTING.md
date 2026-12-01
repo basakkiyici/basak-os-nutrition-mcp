@@ -14,7 +14,7 @@ Thanks for helping. This is a health-adjacent project, so correctness and proven
 
 ## Workflow
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev]"   # Python >= 3.11
 ruff check . && ruff format --check . && mypy && pytest
 ```
 All four must pass. Tool descriptions and schemas are part of the public interface: changes to them need a CHANGELOG entry.

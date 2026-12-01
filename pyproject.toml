@@ -7,7 +7,7 @@ name = "basak-os-nutrition-mcp"
 version = "0.1.0"
 description = "Deterministic nutrition calculation and dietary validation tools for AI assistants, served over the Model Context Protocol."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 # NOTE: no `license` field and no LICENSE file yet. The licence (recommendation: Apache-2.0) is
 # pending the maintainer's explicit approval. Add `license = "..."` and `license-files` when decided.
 authors = [{ name = "basakkiyici" }]
@@ -17,10 +17,7 @@ classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: Healthcare Industry",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
     "Typing :: Typed",
 ]
@@ -56,7 +53,7 @@ include = ["src", "tests", "docs", "scripts", "README.md", "CHANGELOG.md", "pypr
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -65,10 +62,10 @@ ignore = ["S101"]  # asserts are used for type narrowing and in tests
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]
-"scripts/*" = ["S"]
+"scripts/*" = ["S", "E501", "RUF001", "RUF003"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["src"]

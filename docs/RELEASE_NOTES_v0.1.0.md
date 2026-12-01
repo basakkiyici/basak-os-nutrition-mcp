@@ -1,8 +1,9 @@
-# v0.1.0: first public alpha
+# v0.1.0: experimental developer preview
 
 **Deterministic nutrition calculation and dietary validation tools for AI assistants, over MCP.**
 
-> Alpha. Decision-support software. **Not a medical device; not clinically validated.**
+> **Experimental developer preview.** Decision-support software for developers. **Not a medical device; not clinically
+> validated; not production-ready; no external adoption to report.**
 
 ## What's in this release
 Ten tools plus one supporting tool, served over stdio with the official MCP Python SDK (2.x):
@@ -21,16 +22,20 @@ Ten tools plus one supporting tool, served over stdio with the official MCP Pyth
 Nutrient values are never invented: they come from cited data or are `null`. Missing is never zero. Allergen results
 describe the *provided data* and never claim safety. Every result carries citations and a single documented rounding policy.
 
-## Verification (at release)
-- 298 automated tests (unit, MCP protocol, stdio subprocess integration), 99 % line+branch coverage
-- ruff and mypy `--strict` clean; `pip-audit` clean; permissive-only runtime dependency licenses
-- Tested on Python 3.11 and 3.15; CI matrix targets 3.10–3.13
-- Expected values are hand-computed from published coefficients, independent of the implementation
+## Verification (at release candidate)
+- 320+ automated tests (unit, MCP protocol, stdio subprocess integration, seeded fuzz); line + branch coverage ≥ 99 %
+- Independent exact-`Decimal` oracle comparisons: BMR (451,968 grid cases), TDEE, BMI, macros, recipe: 0 mismatches
+- Bundled USDA values re-verified against the raw USDA CSV (240 values, 115 measures): 0 mismatches
+- ruff and mypy `--strict` clean; `pip-audit` clean; permissive-only runtime dependency licenses; secret scan clean
+- Tested on Python 3.11 and 3.15; statically type-checked for 3.11–3.14; **CI on GitHub has not run yet**
+- Real Claude Code session verified against the server; Claude Desktop **not** verified
+- Formula sources: primary text checked for Mifflin and Harris–Benedict 1919; secondary-only for Roza–Shizgal coefficients,
+  WHO thinness grades and IOM AMDR (see docs/SCIENTIFIC_REFERENCES.md)
+- Allergen / animal-origin tags are project-curated and **pending dietitian review**
 
 ## Known limitations
 Adult-only methods · 30-food illustrative dataset with project-curated allergen tags · no cooking factors ·
-no pediatric, pregnancy or clinical-condition support · not on PyPI (install from source) · Claude Desktop / Claude Code
-configurations follow documented formats but were not exercised in the development environment.
+no pediatric, pregnancy or clinical-condition support · not on PyPI (install from source) · Claude Desktop integration unverified.
 See [PRIVACY_AND_LIMITATIONS.md](PRIVACY_AND_LIMITATIONS.md).
 
 ## Install

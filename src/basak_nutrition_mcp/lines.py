@@ -15,6 +15,10 @@ class ResolvedLine:
     line: Line
     factor: UnitFactor
 
+    @property
+    def food_curated(self) -> bool:
+        return self.line.food.curation_pending_review
+
 
 def build_line(ref: FoodRef, amount: PortionAmount, where: str) -> tuple[ResolvedLine | None, str | None]:
     """Return ``(line, None)`` or ``(None, problem)``. ``where`` prefixes the problem message.

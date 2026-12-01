@@ -8,6 +8,7 @@ comes from that file, or from the caller's ``custom_food`` (provenance ``user_su
 from __future__ import annotations
 
 import json
+import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
 from importlib import resources
@@ -33,11 +34,14 @@ class _BundledRecord(BaseModel):
     name: str
     fdc_id: int
     fdc_description: str
+    turkish_name: str = ""
+    preparation_state: str = ""
     nutrients_per_100g: Nutrients
     measures: list[Measure] = Field(default_factory=list)
     allergens: AllergenInfo
     animal_derived: AnimalInfo
     curation_note: str = ""
+    curation_review_status: str = "pending_dietitian_review"
 
 
 @dataclass(frozen=True)
@@ -51,6 +55,7 @@ class ResolvedFood:
     allergens: AllergenInfo | None
     animal: AnimalInfo | None
     note: str = ""
+    curation_pending_review: bool = False
 
     @property
     def name(self) -> str:
@@ -62,10 +67,13 @@ class FoodSummary(BaseModel):
 
     food_id: str
     name: str
+    turkish_name: str
+    preparation_state: str
     fdc_id: int
     energy_kcal_per_100g: float | None
     available_units: list[str]
     allergen_data_complete: bool
+    curation_review_status: str
     note: str = ""
 
 
@@ -108,6 +116,7 @@ def _resolve_bundled(food_id: str) -> ResolvedFood:
         allergens=rec.allergens,
         animal=rec.animal_derived,
         note=rec.curation_note,
+        curation_pending_review=rec.curation_review_status != "reviewed",
     )
 
 
@@ -139,6 +148,12 @@ def resolve_food(ref: FoodRef, *, require_identified: bool = True) -> ResolvedFo
     return None
 
 
+def _fold(text: str) -> str:
+    """Lowercase and strip diacritics so Turkish dotted/dotless i variants and accents all match."""
+    text = text.replace("\u0130", "i").replace("\u0131", "i").casefold()
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
 def search_foods(query: str, limit: int = 10) -> list[FoodSummary]:
     """Case-insensitive search over bundled food ids, names and USDA descriptions.
 
@@ -146,20 +161,23 @@ def search_foods(query: str, limit: int = 10) -> list[FoodSummary]:
     """
     from .units import available_units_for  # local import: units depends on this module's types
 
-    tokens = [t for t in query.lower().replace(",", " ").split() if t]
+    tokens = [t for t in _fold(query).replace(",", " ").split() if t]
     out: list[FoodSummary] = []
     for rec in sorted(_load()[1].values(), key=lambda r: r.food_id):
-        haystack = f"{rec.food_id} {rec.name} {rec.fdc_description}".lower().replace("_", " ")
+        haystack = _fold(f"{rec.food_id} {rec.name} {rec.turkish_name} {rec.fdc_description}").replace("_", " ")
         if all(t in haystack for t in tokens):
             resolved = _resolve_bundled(rec.food_id)
             out.append(
                 FoodSummary(
                     food_id=rec.food_id,
                     name=rec.name,
+                    turkish_name=rec.turkish_name,
+                    preparation_state=rec.preparation_state,
                     fdc_id=rec.fdc_id,
                     energy_kcal_per_100g=rec.nutrients_per_100g.energy_kcal,
                     available_units=available_units_for(resolved),
                     allergen_data_complete=rec.allergens.complete,
+                    curation_review_status=rec.curation_review_status,
                     note=rec.curation_note,
                 )
             )

@@ -385,7 +385,8 @@ Output:
   "status": "ok",
   "limitation": null,
   "warnings": [
-    "Bundled allergen tags are project-curated classifications of food identity, not label data; they are not exhaustive and exclude cross-contact."
+    "Bundled allergen tags are project-curated classifications of food identity, not label data; they are not exhaustive and exclude cross-contact.",
+    "Allergen and animal-origin tags on bundled foods are project-curated, not USDA data, and are currently PENDING dietitian review."
   ],
   "tool": "check_allergens",
   "overall_status": "known_conflicts_found",
@@ -492,7 +493,8 @@ Output:
   "status": "ok",
   "limitation": null,
   "warnings": [
-    "Bundled animal-origin tags are project-curated classifications of food identity. 'compatible_per_provided_data' is not a certification that a product meets a diet."
+    "Bundled animal-origin tags are project-curated classifications of food identity. 'compatible_per_provided_data' is not a certification that a product meets a diet.",
+    "Allergen and animal-origin tags on bundled foods are project-curated, not USDA data, and are currently PENDING dietitian review."
   ],
   "tool": "check_dietary_constraints",
   "patterns": [
@@ -808,7 +810,9 @@ Output:
   "limitation": null,
   "warnings": [
     "Only the targets and restrictions you supplied were checked; the tool applies no defaults or tolerances of its own and makes no clinical adequacy judgement.",
-    "Missing nutrient data are never treated as zero (see incomplete_data)."
+    "Missing nutrient data are never treated as zero (see incomplete_data).",
+    "Allergen and animal-origin tags on bundled foods are project-curated, not USDA data, and are currently PENDING dietitian review.",
+    "The 'milk' allergen refers to milk-protein allergy. Lactose intolerance is a different condition: lactose content is not modelled, and lactose-free dairy products still contain milk protein."
   ],
   "tool": "validate_meal_plan",
   "overall_status": "fail",
@@ -920,7 +924,8 @@ Output:
     "source": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (April 2018 release). https://fdc.nal.usda.gov/",
     "data_license": "CC0 1.0 Universal (public domain dedication) as published by USDA FDC",
     "values_basis": "per 100 g edible portion, as published; not modified",
-    "curated_fields": "allergens and animal_derived are project-curated classifications of food identity, not USDA data. Absence of a tag is not a safety guarantee.",
+    "curated_fields": "turkish_name, preparation_state, allergens, animal_derived and curation_note are project-authored (not USDA data). Allergen and animal-origin tags are classifications of food identity, all pending dietitian review. Absence of a tag is not a safety guarantee.",
+    "usda_origin_fields": "nutrients_per_100g, measures[].grams_per_unit, measures[].usda_amount, measures[].usda_gram_weight, fdc_id, fdc_description",
     "food_count": 30
   },
   "count": 1,
@@ -928,6 +933,8 @@ Output:
     {
       "food_id": "salmon_atlantic_farmed_raw",
       "name": "Salmon, Atlantic, farmed, raw",
+      "turkish_name": "Somon, Atlantik, \u00e7iftlik, \u00e7i\u011f",
+      "preparation_state": "raw",
       "fdc_id": 175167,
       "energy_kcal_per_100g": 208.0,
       "available_units": [
@@ -939,6 +946,7 @@ Output:
         "fillet"
       ],
       "allergen_data_complete": true,
+      "curation_review_status": "pending_dietitian_review",
       "note": ""
     }
   ]

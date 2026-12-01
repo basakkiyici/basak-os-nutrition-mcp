@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 from .common import NUTRIENT_KEYS, Nutrients, PortionAmount
 from .foods import ResolvedFood
-from .rounding import FOOD_G_DP, KCAL_DP, NUTRIENT_G_DP, NUTRIENT_MG_DP, round_half_up
+from .rounding import KCAL_DP, NUTRIENT_G_DP, NUTRIENT_MG_DP, round_half_up
 from .units import NoConversion, UnitFactor, grams_per_unit
 
 _DP = {
@@ -90,7 +90,3 @@ def aggregate(lines: list[Line]) -> tuple[RawAmounts, dict[str, list[str]]]:
         if absent:
             missing[key] = absent
     return totals, missing
-
-
-def food_grams_rounded(grams: float) -> float:
-    return round_half_up(grams, FOOD_G_DP)

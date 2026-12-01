@@ -6,8 +6,7 @@ from __future__ import annotations
 import sys
 
 import pytest
-from mcp import StdioServerParameters
-from mcp.client import Client
+from mcp import Client, StdioServerParameters
 
 pytestmark = pytest.mark.integration
 

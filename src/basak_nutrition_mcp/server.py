@@ -11,7 +11,7 @@ import json
 from collections.abc import Callable
 from typing import Annotated, Any
 
-from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field, ValidationError
@@ -143,7 +143,8 @@ TOOL_SPECS: list[tuple[str, str, type[BaseModel], Callable[[Any], ToolResult], t
         calculate_bmr,
         BmrResult,
         "Estimate resting energy expenditure (kcal/day) for ADULTS with a published equation: "
-        "mifflin_st_jeor (1990), harris_benedict_revised_1984 (Roza & Shizgal) or harris_benedict_original_1919. "
+        "mifflin_st_jeor (1990, simplified coefficients 10/6.25/-5), mifflin_st_jeor_unrounded (9.99/6.25/-4.92), "
+        "harris_benedict_revised_1984 (Roza & Shizgal) or harris_benedict_original_1919. "
         "The equation and sex coefficient category must be given explicitly.",
     ),
     (

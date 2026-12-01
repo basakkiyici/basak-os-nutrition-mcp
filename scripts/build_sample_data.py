@@ -53,117 +53,107 @@ MASS_LABELS = {"oz", "lb", "g", "kg"}
 # USDA uses a few spellings for the same unit; normalise so lookups are unambiguous
 LABEL_ALIASES = {"tablespoon": "tbsp", "teaspoon": "tsp"}
 
-# Project curation: food_id -> (fdc_id, display name, allergens contains, allergen list complete?,
-#                               animal-derived categories, animal list complete?, note)
-# "complete" is True only for single-ingredient foods where the identity of the food determines
-# its allergen/animal-origin profile. Composite or processed products are NOT complete: their
-# undeclared allergens are reported as *unknown*, never as absent.
-Curated = tuple[str, str, list[str], bool, list[str], bool, str]
-CURATION: dict[str, Curated] = {
-    "milk_whole": ("171265", "Milk, whole (3.25% milkfat)", ["milk"], True, ["dairy"], True, ""),
-    "cheddar_cheese": (
-        "173414",
-        "Cheddar cheese",
-        ["milk"],
-        False,
-        ["dairy"],
-        False,
-        "Processed product: rennet source and other ingredients are not specified.",
-    ),
-    "egg_whole_raw": ("171287", "Egg, whole, raw", ["egg"], True, ["egg"], True, ""),
-    "wheat_flour_all_purpose": (
-        "168894",
-        "Wheat flour, all-purpose, enriched, bleached",
-        ["wheat", "gluten"],
-        True,
-        [],
-        True,
-        "",
-    ),
-    "bread_whole_wheat": (
-        "172688",
-        "Bread, whole-wheat, commercially prepared",
-        ["wheat", "gluten"],
-        False,
-        [],
-        False,
-        "Commercial formulations vary (e.g. soy, milk, sesame may be present).",
-    ),
-    "rice_white_raw": ("168877", "Rice, white, long-grain, raw, enriched", [], True, [], True, ""),
-    "rice_white_cooked": ("168878", "Rice, white, long-grain, cooked, enriched", [], True, [], True, ""),
-    "oats_rolled_dry": (
-        "173904",
-        "Oats, regular and quick, dry",
-        ["gluten"],
-        True,
-        [],
-        True,
-        "Oats are listed among gluten-containing cereals in EU Regulation 1169/2011 "
-        "Annex II; oat products are frequently cross-contaminated with wheat/barley.",
-    ),
-    "peanut_butter_smooth": (
-        "174266",
-        "Peanut butter, smooth, with salt",
-        ["peanut"],
-        False,
-        [],
-        False,
-        "Commercial formulations vary.",
-    ),
-    "peanuts_raw": ("172430", "Peanuts, raw", ["peanut"], True, [], True, ""),
-    "almonds_raw": ("170567", "Almonds, raw", ["tree_nuts"], True, [], True, ""),
-    "chicken_breast_raw": (
-        "171077",
-        "Chicken breast, skinless, boneless, raw",
-        [],
-        True,
-        ["poultry"],
-        True,
-        "",
-    ),
-    "beef_ground_85_raw": ("171796", "Beef, ground, 85% lean, raw", [], True, ["meat"], True, ""),
-    "salmon_atlantic_farmed_raw": (
-        "175167",
-        "Salmon, Atlantic, farmed, raw",
-        ["fish"],
-        True,
-        ["fish"],
-        True,
-        "",
-    ),
-    "shrimp_raw": (
-        "174210",
-        "Shrimp, mixed species, raw",
-        ["crustaceans"],
-        False,
-        ["shellfish"],
-        True,
-        "USDA record notes the product may contain additives to retain moisture (sulphites are not excluded).",
-    ),
-    "tofu_regular_calcium_sulfate": (
-        "172476",
-        "Tofu, raw, regular, calcium sulfate",
-        ["soy"],
-        True,
-        [],
-        True,
-        "",
-    ),
-    "lentils_cooked": ("172421", "Lentils, cooked, boiled, no salt", [], True, [], True, ""),
-    "chickpeas_cooked": ("173757", "Chickpeas, cooked, boiled, no salt", [], True, [], True, ""),
-    "olive_oil": ("171413", "Olive oil", [], True, [], True, ""),
-    "butter_salted": ("173410", "Butter, salted", ["milk"], True, ["dairy"], True, ""),
-    "sugar_granulated": ("169655", "Sugar, granulated", [], True, [], True, ""),
-    "honey": ("169640", "Honey", [], True, ["honey"], True, ""),
-    "banana_raw": ("173944", "Banana, raw", [], True, [], True, ""),
-    "apple_raw_with_skin": ("171688", "Apple, raw, with skin", [], True, [], True, ""),
-    "broccoli_raw": ("170379", "Broccoli, raw", [], True, [], True, ""),
-    "carrot_raw": ("170393", "Carrot, raw", [], True, [], True, ""),
-    "potato_raw": ("170026", "Potato, flesh and skin, raw", [], True, [], True, ""),
-    "tomato_raw": ("170457", "Tomato, red, ripe, raw", [], True, [], True, ""),
-    "spinach_raw": ("168462", "Spinach, raw", [], True, [], True, ""),
-    "onion_raw": ("170000", "Onion, raw", [], True, [], True, ""),
-}
+# Project curation. Every food is keyed by a slug. Fields:
+#   fdc     USDA FDC id (the ONLY source of nutrient values and portion weights)
+#   en/tr   display names (tr = project translation, NOT an official TurKomp/USDA name)
+#   prep    preparation state as stated in the USDA description
+#   contains / a_complete   declared allergens; True ONLY for single-ingredient foods where food identity
+#                           determines the allergen profile (cross-contact is never excluded by this flag)
+#   animal / o_complete     animal-origin categories; same completeness rule
+#   note    runtime-visible caution
+#   audit   NOT shipped at runtime; used by scripts/generate_food_audit.py:
+#           potential = allergens NOT declared but plausible for this kind of product (hypotheses, not data)
+#           cross     = cross-contact limitation text
+#           conf      = confidence in the curation (high / medium / low)
+# All allergen / animal-origin tags are project curation, are NOT USDA data, and are PENDING dietitian review.
+REVIEW_STATUS = "pending_dietitian_review"
+
+
+def _f(fdc, en, tr, prep, contains, a_complete, animal, o_complete, note, potential, cross, conf):
+    return {
+        "fdc": fdc, "en": en, "tr": tr, "prep": prep,
+        "contains": contains, "a_complete": a_complete, "animal": animal, "o_complete": o_complete,
+        "note": note, "audit": {"potential": potential, "cross": cross, "conf": conf},
+    }  # fmt: skip
+
+
+_CROSS_STD = "Cross-contact in growing, harvesting, processing or kitchen settings is not represented."
+CURATION: dict[str, dict] = {
+    "milk_whole": _f("171265", "Milk, whole (3.25% milkfat)", "Süt, tam yağlı (%3,25 yağ)", "fluid, as sold (vitamin D added)",
+                     ["milk"], True, ["dairy"], True, "", [], _CROSS_STD, "high"),
+    "cheddar_cheese": _f("173414", "Cheddar cheese", "Çedar peyniri", "processed dairy product",
+                         ["milk"], False, ["dairy"], False,
+                         "Processed product: rennet source and other ingredients are not specified.",
+                         ["egg (lysozyme is used in some cheeses)", "animal-derived rennet (origin, not an allergen)"],
+                         "Manufacturer-specific formulation not represented. " + _CROSS_STD, "low"),
+    "egg_whole_raw": _f("171287", "Egg, whole, raw", "Yumurta, bütün, çiğ", "raw",
+                        ["egg"], True, ["egg"], True, "", [], _CROSS_STD, "high"),
+    "wheat_flour_all_purpose": _f("168894", "Wheat flour, all-purpose, enriched, bleached", "Buğday unu, çok amaçlı, zenginleştirilmiş, ağartılmış",
+                                  "dry flour", ["wheat", "gluten"], True, [], True, "",
+                                  ["other gluten cereals (rye, barley) via milling cross-contact"], _CROSS_STD, "high"),
+    "bread_whole_wheat": _f("172688", "Bread, whole-wheat, commercially prepared", "Tam buğday ekmeği, ticari", "baked commercial product",
+                            ["wheat", "gluten"], False, [], False,
+                            "Commercial formulations vary (e.g. soy, milk, sesame may be present).",
+                            ["soy", "milk", "egg", "sesame", "mustard (varies by recipe)"],
+                            "Manufacturer-specific formulation not represented. " + _CROSS_STD, "low"),
+    "rice_white_raw": _f("168877", "Rice, white, long-grain, raw, enriched", "Pirinç, beyaz, uzun taneli, çiğ, zenginleştirilmiş", "raw, dry",
+                         [], True, [], True, "", [], "Milling/packing cross-contact with gluten cereals is not represented.", "high"),
+    "rice_white_cooked": _f("168878", "Rice, white, long-grain, cooked, enriched", "Pirinç, beyaz, uzun taneli, pişmiş, zenginleştirilmiş", "cooked, boiled (USDA record)",
+                            [], True, [], True, "", [], "Cooking-liquid or kitchen cross-contact not represented.", "medium"),
+    "oats_rolled_dry": _f("173904", "Oats, regular and quick, dry", "Yulaf, kuru (haşlanmamış)", "dry, uncooked",
+                          ["gluten"], True, [], True,
+                          "Oats are listed among gluten-containing cereals in EU Regulation 1169/2011 Annex II; "
+                          "oat products are frequently cross-contaminated with wheat/barley.",
+                          ["wheat", "barley", "rye (cross-contamination)"],
+                          "Oats are commonly cross-contaminated with wheat/barley/rye. Uncontaminated oats are tolerated by many "
+                          "people with coeliac disease but that is a clinical judgement this tool does not make.", "medium"),
+    "peanut_butter_smooth": _f("174266", "Peanut butter, smooth, with salt", "Fıstık ezmesi, pürüzsüz, tuzlu", "processed spread",
+                               ["peanut"], False, [], False, "Commercial formulations vary.",
+                               ["soy (stabiliser oils)", "tree nuts (cross-contact)", "milk", "sesame"],
+                               "Manufacturer-specific formulation not represented. " + _CROSS_STD, "low"),
+    "peanuts_raw": _f("172430", "Peanuts, raw", "Yer fıstığı, çiğ", "raw (all types)",
+                      ["peanut"], True, [], True, "", ["tree nuts (cross-contact)"], _CROSS_STD, "high"),
+    "almonds_raw": _f("170567", "Almonds, raw", "Badem, çiğ", "raw",
+                      ["tree_nuts"], True, [], True, "", ["peanut and other tree nuts (cross-contact)"], _CROSS_STD, "high"),
+    "chicken_breast_raw": _f("171077", "Chicken breast, skinless, boneless, raw", "Tavuk göğsü, derisiz, kemiksiz, çiğ", "raw",
+                             [], True, ["poultry"], True, "", [], _CROSS_STD, "high"),
+    "beef_ground_85_raw": _f("171796", "Beef, ground, 85% lean, raw", "Sığır kıyma, %85 yağsız, çiğ", "raw",
+                             [], True, ["meat"], True, "", [], _CROSS_STD, "high"),
+    "salmon_atlantic_farmed_raw": _f("175167", "Salmon, Atlantic, farmed, raw", "Somon, Atlantik, çiftlik, çiğ", "raw",
+                                     ["fish"], True, ["fish"], True, "", [], _CROSS_STD, "high"),
+    "shrimp_raw": _f("174210", "Shrimp, mixed species, raw", "Karides, karışık türler, çiğ", "raw (USDA: may contain moisture-retaining additives)",
+                     ["crustaceans"], False, ["shellfish"], True,
+                     "USDA record notes the product may contain additives to retain moisture (sulphites are not excluded).",
+                     ["sulphites (preservative additives)", "molluscs (cross-contact)"], _CROSS_STD, "medium"),
+    "tofu_regular_calcium_sulfate": _f("172476", "Tofu, raw, regular, calcium sulfate", "Tofu, çiğ, normal, kalsiyum sülfatlı", "raw (unflavoured block)",
+                                       ["soy"], True, [], True, "", [], "Plain tofu only; flavoured/marinated tofu is a different product. " + _CROSS_STD, "medium"),
+    "lentils_cooked": _f("172421", "Lentils, cooked, boiled, no salt", "Mercimek, haşlanmış, tuzsuz", "cooked, boiled, no salt",
+                         [], True, [], True, "", [], "Dry pulses can be cross-contaminated with cereals during harvest/packing.", "medium"),
+    "chickpeas_cooked": _f("173757", "Chickpeas, cooked, boiled, no salt", "Nohut, haşlanmış, tuzsuz", "cooked, boiled, no salt",
+                           [], True, [], True, "", [], "Dry pulses can be cross-contaminated with cereals during harvest/packing.", "medium"),
+    "olive_oil": _f("171413", "Olive oil", "Zeytinyağı", "refined/salad or cooking oil",
+                    [], True, [], True, "", [], _CROSS_STD, "high"),
+    "butter_salted": _f("173410", "Butter, salted", "Tereyağı, tuzlu", "dairy fat, salted",
+                        ["milk"], True, ["dairy"], True, "", [],
+                        "Contains milk protein traces; low lactose is NOT modelled and does not imply suitability for milk-protein allergy. " + _CROSS_STD, "medium"),
+    "sugar_granulated": _f("169655", "Sugar, granulated", "Şeker, toz (kristal)", "refined sugar",
+                           [], True, [], False,
+                           "Refining aids (e.g. bone char) cannot be determined from composition data, so origin is not marked complete.",
+                           [], "Refining-process animal-derived aids not represented.", "medium"),
+    "honey": _f("169640", "Honey", "Bal", "as sold",
+                [], True, ["honey"], True, "", [], _CROSS_STD, "high"),
+    "banana_raw": _f("173944", "Banana, raw", "Muz, çiğ", "raw", [], True, [], True, "", [],
+                     "Fruit-latex or pollen cross-reactivity is not modelled. " + _CROSS_STD, "high"),
+    "apple_raw_with_skin": _f("171688", "Apple, raw, with skin", "Elma, kabuklu, çiğ", "raw", [], True, [], True, "", [],
+                              "Pollen-food cross-reactivity (oral allergy syndrome) is not modelled. " + _CROSS_STD, "high"),
+    "broccoli_raw": _f("170379", "Broccoli, raw", "Brokoli, çiğ", "raw", [], True, [], True, "", [], _CROSS_STD, "high"),
+    "carrot_raw": _f("170393", "Carrot, raw", "Havuç, çiğ", "raw", [], True, [], True, "", [],
+                     "Celery-carrot-mugwort cross-reactivity is not modelled. " + _CROSS_STD, "high"),
+    "potato_raw": _f("170026", "Potato, flesh and skin, raw", "Patates, kabuklu, çiğ", "raw", [], True, [], True, "", [], _CROSS_STD, "high"),
+    "tomato_raw": _f("170457", "Tomato, red, ripe, raw", "Domates, kırmızı, olgun, çiğ", "raw", [], True, [], True, "", [], _CROSS_STD, "high"),
+    "spinach_raw": _f("168462", "Spinach, raw", "Ispanak, çiğ", "raw", [], True, [], True, "", [], _CROSS_STD, "high"),
+    "onion_raw": _f("170000", "Onion, raw", "Soğan, çiğ", "raw", [], True, [], True, "", [], _CROSS_STD, "high"),
+}  # fmt: skip
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -181,7 +171,8 @@ def main(src: Path, dest: Path) -> None:
         portions.setdefault(row["fdc_id"], []).append(row)
 
     out_foods: list[dict[str, Any]] = []
-    for food_id, (fdc_id, name, allergens, a_complete, animal, o_complete, note) in CURATION.items():
+    for food_id, cur in CURATION.items():
+        fdc_id, name = cur["fdc"], cur["en"]
         record = foods[fdc_id]
         nutrients: dict[str, float | None] = {}
         for key, nid in NUTRIENT_IDS.items():
@@ -214,9 +205,12 @@ def main(src: Path, dest: Path) -> None:
                 "fdc_description": record["description"],
                 "nutrients_per_100g": nutrients,
                 "measures": measures,
-                "allergens": {"contains": allergens, "may_contain": [], "complete": a_complete},
-                "animal_derived": {"categories": animal, "complete": o_complete},
-                "curation_note": note,
+                "turkish_name": cur["tr"],
+                "preparation_state": cur["prep"],
+                "allergens": {"contains": cur["contains"], "may_contain": [], "complete": cur["a_complete"]},
+                "animal_derived": {"categories": cur["animal"], "complete": cur["o_complete"]},
+                "curation_note": cur["note"],
+                "curation_review_status": REVIEW_STATUS,
             }
         )
 
@@ -228,8 +222,11 @@ def main(src: Path, dest: Path) -> None:
             "FoodData Central, SR Legacy (April 2018 release). https://fdc.nal.usda.gov/",
             "data_license": "CC0 1.0 Universal (public domain dedication) as published by USDA FDC",
             "values_basis": "per 100 g edible portion, as published; not modified",
-            "curated_fields": "allergens and animal_derived are project-curated classifications "
-            "of food identity, not USDA data. Absence of a tag is not a safety guarantee.",
+            "curated_fields": "turkish_name, preparation_state, allergens, animal_derived and curation_note are "
+            "project-authored (not USDA data). Allergen and animal-origin tags are classifications of food identity, "
+            "all pending dietitian review. Absence of a tag is not a safety guarantee.",
+            "usda_origin_fields": "nutrients_per_100g, measures[].grams_per_unit, measures[].usda_amount, "
+            "measures[].usda_gram_weight, fdc_id, fdc_description",
             "food_count": len(out_foods),
         },
         "foods": out_foods,

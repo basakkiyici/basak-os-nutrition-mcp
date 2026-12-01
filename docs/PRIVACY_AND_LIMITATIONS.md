@@ -26,9 +26,15 @@ for any clinical, dietary-prescription, or allergen-safety decision.
   They are never a guarantee. Recipes change, labels can be wrong, cross-contact is often undeclared.
 - Bundled tags are project-curated classifications of food identity, not label data, and are not exhaustive.
 - `unknown` and `insufficient_information` must be surfaced to the end user, not hidden.
+- **Coeliac disease:** no declared gluten ingredient is *not* evidence that a food suits someone with coeliac disease. Cross-contact
+  (e.g. oats, shared equipment) and gluten-free labelling thresholds are not assessed.
+- **Milk:** the `milk` allergen means milk-*protein* allergy. Lactose intolerance is a different condition; lactose content is not
+  modelled, and lactose-free dairy still contains milk protein.
+- **Review status:** every bundled allergen / animal-origin tag is **pending dietitian review**. Tags are project-curated and are
+  not USDA data.
 - Religious certification (halal / kosher) is out of scope.
 
 ## Data limitations
-- The bundled dataset is a 30-food illustrative sample (USDA SR Legacy, 2018). It is not a substitute for a complete,
+- The bundled dataset is a 30-food illustrative sample (USDA SR Legacy, April 2018, the final release of that data type). It is not a substitute for a complete,
   locally appropriate, current food composition database.
 - `custom_food` values are only as good as their cited `source`; they are marked `user_supplied` in every result.

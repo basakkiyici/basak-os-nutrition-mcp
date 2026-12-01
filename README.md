@@ -3,8 +3,9 @@
 Deterministic nutrition calculation and dietary validation tools for AI assistants, served over the
 [Model Context Protocol](https://modelcontextprotocol.io) (MCP).
 
-> **Status: v0.1.0 (alpha), not yet released.** Research and decision-support software.
-> **Not a medical device and not clinically validated.** See [Privacy and clinical limitations](docs/PRIVACY_AND_LIMITATIONS.md).
+> **Status: v0.1.0, experimental developer preview (release candidate, not yet released).**
+> Research and decision-support software for developers. **Not a medical device, not clinically validated, not
+> production-ready.** See [Privacy and clinical limitations](docs/PRIVACY_AND_LIMITATIONS.md).
 
 ## Why
 
@@ -18,7 +19,7 @@ with visible provenance, and anything that cannot be computed reliably comes bac
 | Tool | What it does |
 |---|---|
 | `calculate_bmi` | BMI (kg/m²) and WHO adult category (adults ≥ 18 only) |
-| `calculate_bmr` | Resting energy: Mifflin–St Jeor (1990), Harris–Benedict revised (1984) or original (1919). Adults only; equation is never defaulted |
+| `calculate_bmr` | Resting energy: Mifflin–St Jeor (1990, simplified and unrounded coefficients), Harris–Benedict revised (1984) or original (1919). Adults only; equation is never defaulted |
 | `calculate_tdee` | BMR × physical activity level; explicit PAL or conventional named level; no default |
 | `calculate_macros` | Energy target → grams of protein / carbohydrate / fat (Atwater 4/4/9), adult AMDR comparison |
 | `calculate_food_portion` | Nutrients in a portion given in grams or a **food-specific** household measure |
@@ -27,7 +28,7 @@ with visible provenance, and anything that cannot be computed reliably comes bac
 | `check_allergens` | Per item and allergen: `known_conflict`, `possible_cross_contact`, `unknown`, `insufficient_information`, `no_known_conflict` |
 | `check_dietary_constraints` | vegan, vegetarian, pescatarian, gluten-free, dairy-free |
 | `calculate_recipe_nutrition` | Totals, per serving, per 100 g, missing-data reporting, allergen roll-up |
-| `search_foods` | *(supporting)* find ids in the bundled sample dataset |
+| `search_foods` | *(supporting)* find ids in the bundled sample dataset (English or Turkish names) |
 
 Also provided: server instructions that tell the model not to invent values, and two MCP resources
 (`nutrition://foods`, `nutrition://limitations`).
@@ -42,6 +43,25 @@ Also provided: server instructions that tell the model not to invent values, and
 - **Allergen results are about the data provided**, never a safety guarantee.
 - **One rounding policy**, applied once at the output: [docs/ROUNDING.md](docs/ROUNDING.md).
 - **Every result carries citations** for the method or data used.
+
+## Verification status (what has and has not been checked)
+
+| Area | Status |
+|---|---|
+| Calculation correctness vs. independent exact-decimal oracles (BMR 451,968 grid cases, TDEE, BMI, macros, recipe) | Verified, 0 mismatches |
+| Formula coefficients vs. primary sources | Mifflin (both forms) and Harris–Benedict 1919: verified in primary text. Roza–Shizgal 1984 coefficients, WHO thinness grades, IOM AMDR: corroborated by secondary sources only. See [references](docs/SCIENTIFIC_REFERENCES.md) |
+| Bundled USDA values vs. raw USDA CSV | All 240 values and 115 household measures match exactly |
+| Allergen / animal-origin tags | **Project-curated; pending dietitian review** |
+| Tested Python versions | 3.11 and 3.15 (local); static type-check for 3.11–3.14; CI matrix 3.11–3.14 is **pending** (never run) |
+| Claude Desktop / Claude Code integration | See [docs/INSTALLATION.md](docs/INSTALLATION.md) for the exact status |
+| Clinical validation | None |
+
+## Responsible AI positioning
+
+The server exists to keep *numbers and safety-relevant facts out of the language model*. It returns provenance, citations,
+explicit limitations, and never-"safe" allergen statuses so that an assistant can say what is known, what is unknown, and
+what needs a professional. It does not diagnose, prescribe, or replace a dietitian, and it is not an authority on any
+individual's allergy or condition.
 
 ## What is *not* implemented (planned or out of scope)
 
@@ -59,7 +79,7 @@ mandatory). No private or patient data is included: see [docs/DATA_GOVERNANCE.md
 
 ## Install and run (from source)
 
-Requires Python ≥ 3.10.
+Requires Python ≥ 3.11.
 
 ```bash
 git clone https://github.com/basakkiyici/basak-os-nutrition-mcp.git
