@@ -1,0 +1,1613 @@
+{
+  "dataset": {
+    "id": "usda_sr_legacy_sample",
+    "title": "BASAK OS Nutrition MCP sample foods (subset of USDA FoodData Central SR Legacy)",
+    "source": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (April 2018 release). https://fdc.nal.usda.gov/",
+    "data_license": "CC0 1.0 Universal (public domain dedication) as published by USDA FDC",
+    "values_basis": "per 100 g edible portion, as published; not modified",
+    "curated_fields": "allergens and animal_derived are project-curated classifications of food identity, not USDA data. Absence of a tag is not a safety guarantee.",
+    "food_count": 30
+  },
+  "foods": [
+    {
+      "food_id": "milk_whole",
+      "name": "Milk, whole (3.25% milkfat)",
+      "fdc_id": 171265,
+      "fdc_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "nutrients_per_100g": {
+        "energy_kcal": 61.0,
+        "protein_g": 3.15,
+        "fat_g": 3.25,
+        "saturated_fat_g": 1.865,
+        "carbohydrate_g": 4.8,
+        "sugars_g": 5.05,
+        "fiber_g": 0.0,
+        "sodium_mg": 43.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 244.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 244.0,
+          "volume_ml": 236.5882365
+        },
+        {
+          "label": "fl oz",
+          "grams_per_unit": 30.5,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 30.5,
+          "volume_ml": 29.5735295625
+        },
+        {
+          "label": "tbsp",
+          "grams_per_unit": 15.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 15.0,
+          "volume_ml": 14.78676478125
+        },
+        {
+          "label": "quart",
+          "grams_per_unit": 976.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 976.0,
+          "volume_ml": 946.352946
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "milk"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [
+          "dairy"
+        ],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "cheddar_cheese",
+      "name": "Cheddar cheese",
+      "fdc_id": 173414,
+      "fdc_description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+      "nutrients_per_100g": {
+        "energy_kcal": 403.0,
+        "protein_g": 22.87,
+        "fat_g": 33.31,
+        "saturated_fat_g": 18.867,
+        "carbohydrate_g": 3.37,
+        "sugars_g": 0.48,
+        "fiber_g": 0.0,
+        "sodium_mg": 653.0
+      },
+      "measures": [
+        {
+          "label": "cup, diced",
+          "grams_per_unit": 132.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 132.0
+        },
+        {
+          "label": "cup, melted",
+          "grams_per_unit": 244.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 244.0
+        },
+        {
+          "label": "cup, shredded",
+          "grams_per_unit": 113.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 113.0
+        },
+        {
+          "label": "cubic inch",
+          "grams_per_unit": 17.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 17.0
+        },
+        {
+          "label": "slice (1 oz)",
+          "grams_per_unit": 28.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 28.0
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "milk"
+        ],
+        "may_contain": [],
+        "complete": false
+      },
+      "animal_derived": {
+        "categories": [
+          "dairy"
+        ],
+        "complete": false
+      },
+      "curation_note": "Processed product: rennet source and other ingredients are not specified."
+    },
+    {
+      "food_id": "egg_whole_raw",
+      "name": "Egg, whole, raw",
+      "fdc_id": 171287,
+      "fdc_description": "Egg, whole, raw, fresh",
+      "nutrients_per_100g": {
+        "energy_kcal": 143.0,
+        "protein_g": 12.56,
+        "fat_g": 9.51,
+        "saturated_fat_g": 3.126,
+        "carbohydrate_g": 0.72,
+        "sugars_g": 0.37,
+        "fiber_g": 0.0,
+        "sodium_mg": 142.0
+      },
+      "measures": [
+        {
+          "label": "large",
+          "grams_per_unit": 50.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 50.0
+        },
+        {
+          "label": "extra large",
+          "grams_per_unit": 56.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 56.0
+        },
+        {
+          "label": "jumbo",
+          "grams_per_unit": 63.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 63.0
+        },
+        {
+          "label": "cup (4.86 large eggs)",
+          "grams_per_unit": 243.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 243.0
+        },
+        {
+          "label": "medium",
+          "grams_per_unit": 44.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 44.0
+        },
+        {
+          "label": "small",
+          "grams_per_unit": 38.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 38.0
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "egg"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [
+          "egg"
+        ],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "wheat_flour_all_purpose",
+      "name": "Wheat flour, all-purpose, enriched, bleached",
+      "fdc_id": 168894,
+      "fdc_description": "Wheat flour, white, all-purpose, enriched, bleached",
+      "nutrients_per_100g": {
+        "energy_kcal": 364.0,
+        "protein_g": 10.33,
+        "fat_g": 0.98,
+        "saturated_fat_g": 0.155,
+        "carbohydrate_g": 76.31,
+        "sugars_g": 0.27,
+        "fiber_g": 2.7,
+        "sodium_mg": 2.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 125.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 125.0,
+          "volume_ml": 236.5882365
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "wheat",
+          "gluten"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "bread_whole_wheat",
+      "name": "Bread, whole-wheat, commercially prepared",
+      "fdc_id": 172688,
+      "fdc_description": "Bread, whole-wheat, commercially prepared",
+      "nutrients_per_100g": {
+        "energy_kcal": 252.0,
+        "protein_g": 12.45,
+        "fat_g": 3.5,
+        "saturated_fat_g": 0.722,
+        "carbohydrate_g": 42.71,
+        "sugars_g": 4.34,
+        "fiber_g": 6.0,
+        "sodium_mg": 455.0
+      },
+      "measures": [
+        {
+          "label": "slice",
+          "grams_per_unit": 32.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 32.0
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "wheat",
+          "gluten"
+        ],
+        "may_contain": [],
+        "complete": false
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": false
+      },
+      "curation_note": "Commercial formulations vary (e.g. soy, milk, sesame may be present)."
+    },
+    {
+      "food_id": "rice_white_raw",
+      "name": "Rice, white, long-grain, raw, enriched",
+      "fdc_id": 168877,
+      "fdc_description": "Rice, white, long-grain, regular, raw, enriched",
+      "nutrients_per_100g": {
+        "energy_kcal": 365.0,
+        "protein_g": 7.13,
+        "fat_g": 0.66,
+        "saturated_fat_g": 0.18,
+        "carbohydrate_g": 79.95,
+        "sugars_g": 0.12,
+        "fiber_g": 1.3,
+        "sodium_mg": 5.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 185.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 185.0,
+          "volume_ml": 236.5882365
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "rice_white_cooked",
+      "name": "Rice, white, long-grain, cooked, enriched",
+      "fdc_id": 168878,
+      "fdc_description": "Rice, white, long-grain, regular, enriched, cooked",
+      "nutrients_per_100g": {
+        "energy_kcal": 130.0,
+        "protein_g": 2.69,
+        "fat_g": 0.28,
+        "saturated_fat_g": 0.077,
+        "carbohydrate_g": 28.17,
+        "sugars_g": 0.05,
+        "fiber_g": 0.4,
+        "sodium_mg": 1.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 158.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 158.0,
+          "volume_ml": 236.5882365
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "oats_rolled_dry",
+      "name": "Oats, regular and quick, dry",
+      "fdc_id": 173904,
+      "fdc_description": "Cereals, oats, regular and quick, not fortified, dry",
+      "nutrients_per_100g": {
+        "energy_kcal": 379.0,
+        "protein_g": 13.15,
+        "fat_g": 6.52,
+        "saturated_fat_g": 1.11,
+        "carbohydrate_g": 67.7,
+        "sugars_g": 0.99,
+        "fiber_g": 10.1,
+        "sodium_mg": 6.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 81.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 81.0,
+          "volume_ml": 236.5882365
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "gluten"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": "Oats are listed among gluten-containing cereals in EU Regulation 1169/2011 Annex II; oat products are frequently cross-contaminated with wheat/barley."
+    },
+    {
+      "food_id": "peanut_butter_smooth",
+      "name": "Peanut butter, smooth, with salt",
+      "fdc_id": 174266,
+      "fdc_description": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+      "nutrients_per_100g": {
+        "energy_kcal": 598.0,
+        "protein_g": 22.21,
+        "fat_g": 51.36,
+        "saturated_fat_g": 10.325,
+        "carbohydrate_g": 22.31,
+        "sugars_g": 10.49,
+        "fiber_g": 5.0,
+        "sodium_mg": 426.0
+      },
+      "measures": [
+        {
+          "label": "tbsp",
+          "grams_per_unit": 16.0,
+          "usda_amount": 2.0,
+          "usda_gram_weight": 32.0,
+          "volume_ml": 14.78676478125
+        },
+        {
+          "label": "cup",
+          "grams_per_unit": 258.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 258.0,
+          "volume_ml": 236.5882365
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "peanut"
+        ],
+        "may_contain": [],
+        "complete": false
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": false
+      },
+      "curation_note": "Commercial formulations vary."
+    },
+    {
+      "food_id": "peanuts_raw",
+      "name": "Peanuts, raw",
+      "fdc_id": 172430,
+      "fdc_description": "Peanuts, all types, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 567.0,
+        "protein_g": 25.8,
+        "fat_g": 49.24,
+        "saturated_fat_g": 6.279,
+        "carbohydrate_g": 16.13,
+        "sugars_g": 4.72,
+        "fiber_g": 8.5,
+        "sodium_mg": 18.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 146.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 146.0,
+          "volume_ml": 236.5882365
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "peanut"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "almonds_raw",
+      "name": "Almonds, raw",
+      "fdc_id": 170567,
+      "fdc_description": "Nuts, almonds",
+      "nutrients_per_100g": {
+        "energy_kcal": 579.0,
+        "protein_g": 21.15,
+        "fat_g": 49.93,
+        "saturated_fat_g": 3.802,
+        "carbohydrate_g": 21.55,
+        "sugars_g": 4.35,
+        "fiber_g": 12.5,
+        "sodium_mg": 1.0
+      },
+      "measures": [
+        {
+          "label": "cup, whole",
+          "grams_per_unit": 143.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 143.0
+        },
+        {
+          "label": "cup, sliced",
+          "grams_per_unit": 92.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 92.0
+        },
+        {
+          "label": "cup, slivered",
+          "grams_per_unit": 108.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 108.0
+        },
+        {
+          "label": "cup, ground",
+          "grams_per_unit": 95.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 95.0
+        },
+        {
+          "label": "oz (23 whole kernels)",
+          "grams_per_unit": 28.35,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 28.35
+        },
+        {
+          "label": "almond",
+          "grams_per_unit": 1.2,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 1.2
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "tree_nuts"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "chicken_breast_raw",
+      "name": "Chicken breast, skinless, boneless, raw",
+      "fdc_id": 171077,
+      "fdc_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 120.0,
+        "protein_g": 22.5,
+        "fat_g": 2.62,
+        "saturated_fat_g": 0.563,
+        "carbohydrate_g": 0.0,
+        "sugars_g": 0.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 45.0
+      },
+      "measures": [
+        {
+          "label": "piece",
+          "grams_per_unit": 272.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 272.0
+        },
+        {
+          "label": "package",
+          "grams_per_unit": 926.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 926.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [
+          "poultry"
+        ],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "beef_ground_85_raw",
+      "name": "Beef, ground, 85% lean, raw",
+      "fdc_id": 171796,
+      "fdc_description": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+      "nutrients_per_100g": {
+        "energy_kcal": 215.0,
+        "protein_g": 18.59,
+        "fat_g": 15.0,
+        "saturated_fat_g": 5.715,
+        "carbohydrate_g": 0.0,
+        "sugars_g": 0.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 66.0
+      },
+      "measures": [],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [
+          "meat"
+        ],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "salmon_atlantic_farmed_raw",
+      "name": "Salmon, Atlantic, farmed, raw",
+      "fdc_id": 175167,
+      "fdc_description": "Fish, salmon, Atlantic, farmed, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 208.0,
+        "protein_g": 20.42,
+        "fat_g": 13.42,
+        "saturated_fat_g": 3.05,
+        "carbohydrate_g": 0.0,
+        "sugars_g": 0.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 59.0
+      },
+      "measures": [
+        {
+          "label": "fillet",
+          "grams_per_unit": 396.0,
+          "usda_amount": 0.5,
+          "usda_gram_weight": 198.0
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "fish"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [
+          "fish"
+        ],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "shrimp_raw",
+      "name": "Shrimp, mixed species, raw",
+      "fdc_id": 174210,
+      "fdc_description": "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",
+      "nutrients_per_100g": {
+        "energy_kcal": 71.0,
+        "protein_g": 13.61,
+        "fat_g": 1.01,
+        "saturated_fat_g": 0.261,
+        "carbohydrate_g": 0.91,
+        "sugars_g": 0.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 566.0
+      },
+      "measures": [
+        {
+          "label": "medium",
+          "grams_per_unit": 6.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 6.0
+        },
+        {
+          "label": "small",
+          "grams_per_unit": 5.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 5.0
+        },
+        {
+          "label": "large",
+          "grams_per_unit": 7.0,
+          "usda_amount": 4.0,
+          "usda_gram_weight": 28.0
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "crustaceans"
+        ],
+        "may_contain": [],
+        "complete": false
+      },
+      "animal_derived": {
+        "categories": [
+          "shellfish"
+        ],
+        "complete": true
+      },
+      "curation_note": "USDA record notes the product may contain additives to retain moisture (sulphites are not excluded)."
+    },
+    {
+      "food_id": "tofu_regular_calcium_sulfate",
+      "name": "Tofu, raw, regular, calcium sulfate",
+      "fdc_id": 172476,
+      "fdc_description": "Tofu, raw, regular, prepared with calcium sulfate",
+      "nutrients_per_100g": {
+        "energy_kcal": 76.0,
+        "protein_g": 8.08,
+        "fat_g": 4.78,
+        "saturated_fat_g": 0.691,
+        "carbohydrate_g": 1.87,
+        "sugars_g": 0.62,
+        "fiber_g": 0.3,
+        "sodium_mg": 7.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 248.0,
+          "usda_amount": 0.5,
+          "usda_gram_weight": 124.0,
+          "volume_ml": 236.5882365
+        },
+        {
+          "label": "block",
+          "grams_per_unit": 464.0,
+          "usda_amount": 0.25,
+          "usda_gram_weight": 116.0
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "soy"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "lentils_cooked",
+      "name": "Lentils, cooked, boiled, no salt",
+      "fdc_id": 172421,
+      "fdc_description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "nutrients_per_100g": {
+        "energy_kcal": 116.0,
+        "protein_g": 9.02,
+        "fat_g": 0.38,
+        "saturated_fat_g": 0.053,
+        "carbohydrate_g": 20.13,
+        "sugars_g": 1.8,
+        "fiber_g": 7.9,
+        "sodium_mg": 2.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 198.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 198.0,
+          "volume_ml": 236.5882365
+        },
+        {
+          "label": "tbsp",
+          "grams_per_unit": 12.3,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 12.3,
+          "volume_ml": 14.78676478125
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "chickpeas_cooked",
+      "name": "Chickpeas, cooked, boiled, no salt",
+      "fdc_id": 173757,
+      "fdc_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "nutrients_per_100g": {
+        "energy_kcal": 164.0,
+        "protein_g": 8.86,
+        "fat_g": 2.59,
+        "saturated_fat_g": 0.269,
+        "carbohydrate_g": 27.42,
+        "sugars_g": 4.8,
+        "fiber_g": 7.6,
+        "sodium_mg": 7.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 164.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 164.0,
+          "volume_ml": 236.5882365
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "olive_oil",
+      "name": "Olive oil",
+      "fdc_id": 171413,
+      "fdc_description": "Oil, olive, salad or cooking",
+      "nutrients_per_100g": {
+        "energy_kcal": 884.0,
+        "protein_g": 0.0,
+        "fat_g": 100.0,
+        "saturated_fat_g": 13.808,
+        "carbohydrate_g": 0.0,
+        "sugars_g": 0.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 2.0
+      },
+      "measures": [
+        {
+          "label": "tbsp",
+          "grams_per_unit": 13.5,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 13.5,
+          "volume_ml": 14.78676478125
+        },
+        {
+          "label": "cup",
+          "grams_per_unit": 216.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 216.0,
+          "volume_ml": 236.5882365
+        },
+        {
+          "label": "tsp",
+          "grams_per_unit": 4.5,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 4.5,
+          "volume_ml": 4.92892159375
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "butter_salted",
+      "name": "Butter, salted",
+      "fdc_id": 173410,
+      "fdc_description": "Butter, salted",
+      "nutrients_per_100g": {
+        "energy_kcal": 717.0,
+        "protein_g": 0.85,
+        "fat_g": 81.11,
+        "saturated_fat_g": 51.368,
+        "carbohydrate_g": 0.06,
+        "sugars_g": 0.06,
+        "fiber_g": 0.0,
+        "sodium_mg": 643.0
+      },
+      "measures": [
+        {
+          "label": "pat (1\" sq, 1/3\" high)",
+          "grams_per_unit": 5.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 5.0
+        },
+        {
+          "label": "tbsp",
+          "grams_per_unit": 14.2,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 14.2,
+          "volume_ml": 14.78676478125
+        },
+        {
+          "label": "cup",
+          "grams_per_unit": 227.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 227.0,
+          "volume_ml": 236.5882365
+        },
+        {
+          "label": "stick",
+          "grams_per_unit": 113.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 113.0
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "milk"
+        ],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [
+          "dairy"
+        ],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "sugar_granulated",
+      "name": "Sugar, granulated",
+      "fdc_id": 169655,
+      "fdc_description": "Sugars, granulated",
+      "nutrients_per_100g": {
+        "energy_kcal": 387.0,
+        "protein_g": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "carbohydrate_g": 99.98,
+        "sugars_g": 99.8,
+        "fiber_g": 0.0,
+        "sodium_mg": 1.0
+      },
+      "measures": [
+        {
+          "label": "serving packet",
+          "grams_per_unit": 2.8,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 2.8
+        },
+        {
+          "label": "tsp",
+          "grams_per_unit": 4.2,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 4.2,
+          "volume_ml": 4.92892159375
+        },
+        {
+          "label": "cup",
+          "grams_per_unit": 200.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 200.0,
+          "volume_ml": 236.5882365
+        },
+        {
+          "label": "serving 1 cube",
+          "grams_per_unit": 2.3,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 2.3
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "honey",
+      "name": "Honey",
+      "fdc_id": 169640,
+      "fdc_description": "Honey",
+      "nutrients_per_100g": {
+        "energy_kcal": 304.0,
+        "protein_g": 0.3,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "carbohydrate_g": 82.4,
+        "sugars_g": 82.12,
+        "fiber_g": 0.2,
+        "sodium_mg": 4.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 339.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 339.0,
+          "volume_ml": 236.5882365
+        },
+        {
+          "label": "tbsp",
+          "grams_per_unit": 21.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 21.0,
+          "volume_ml": 14.78676478125
+        },
+        {
+          "label": "packet (0.5 oz)",
+          "grams_per_unit": 14.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 14.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [
+          "honey"
+        ],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "banana_raw",
+      "name": "Banana, raw",
+      "fdc_id": 173944,
+      "fdc_description": "Bananas, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 89.0,
+        "protein_g": 1.09,
+        "fat_g": 0.33,
+        "saturated_fat_g": 0.112,
+        "carbohydrate_g": 22.84,
+        "sugars_g": 12.23,
+        "fiber_g": 2.6,
+        "sodium_mg": 1.0
+      },
+      "measures": [
+        {
+          "label": "cup, mashed",
+          "grams_per_unit": 225.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 225.0
+        },
+        {
+          "label": "cup, sliced",
+          "grams_per_unit": 150.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 150.0
+        },
+        {
+          "label": "extra small (less than 6\" long)",
+          "grams_per_unit": 81.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 81.0
+        },
+        {
+          "label": "small (6\" to 6-7/8\" long)",
+          "grams_per_unit": 101.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 101.0
+        },
+        {
+          "label": "medium (7\" to 7-7/8\" long)",
+          "grams_per_unit": 118.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 118.0
+        },
+        {
+          "label": "large (8\" to 8-7/8\" long)",
+          "grams_per_unit": 136.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 136.0
+        },
+        {
+          "label": "extra large (9\" or longer)",
+          "grams_per_unit": 152.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 152.0
+        },
+        {
+          "label": "NLEA serving",
+          "grams_per_unit": 126.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 126.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "apple_raw_with_skin",
+      "name": "Apple, raw, with skin",
+      "fdc_id": 171688,
+      "fdc_description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "nutrients_per_100g": {
+        "energy_kcal": 52.0,
+        "protein_g": 0.26,
+        "fat_g": 0.17,
+        "saturated_fat_g": 0.028,
+        "carbohydrate_g": 13.81,
+        "sugars_g": 10.39,
+        "fiber_g": 2.4,
+        "sodium_mg": 1.0
+      },
+      "measures": [
+        {
+          "label": "cup, quartered or chopped",
+          "grams_per_unit": 125.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 125.0
+        },
+        {
+          "label": "cup slices",
+          "grams_per_unit": 109.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 109.0
+        },
+        {
+          "label": "large (3-1/4\" dia)",
+          "grams_per_unit": 223.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 223.0
+        },
+        {
+          "label": "medium (3\" dia)",
+          "grams_per_unit": 182.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 182.0
+        },
+        {
+          "label": "small (2-3/4\" dia)",
+          "grams_per_unit": 149.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 149.0
+        },
+        {
+          "label": "extra small (2-1/2\" dia)",
+          "grams_per_unit": 101.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 101.0
+        },
+        {
+          "label": "NLEA serving",
+          "grams_per_unit": 242.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 242.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "broccoli_raw",
+      "name": "Broccoli, raw",
+      "fdc_id": 170379,
+      "fdc_description": "Broccoli, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 34.0,
+        "protein_g": 2.82,
+        "fat_g": 0.37,
+        "saturated_fat_g": 0.114,
+        "carbohydrate_g": 6.64,
+        "sugars_g": 1.7,
+        "fiber_g": 2.6,
+        "sodium_mg": 33.0
+      },
+      "measures": [
+        {
+          "label": "cup chopped",
+          "grams_per_unit": 91.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 91.0
+        },
+        {
+          "label": "bunch",
+          "grams_per_unit": 608.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 608.0
+        },
+        {
+          "label": "spear (about 5\" long)",
+          "grams_per_unit": 31.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 31.0
+        },
+        {
+          "label": "stalk",
+          "grams_per_unit": 151.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 151.0
+        },
+        {
+          "label": "cup, chopped or diced",
+          "grams_per_unit": 88.0,
+          "usda_amount": 0.5,
+          "usda_gram_weight": 44.0
+        },
+        {
+          "label": "NLEA serving",
+          "grams_per_unit": 148.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 148.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "carrot_raw",
+      "name": "Carrot, raw",
+      "fdc_id": 170393,
+      "fdc_description": "Carrots, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 41.0,
+        "protein_g": 0.93,
+        "fat_g": 0.24,
+        "saturated_fat_g": 0.032,
+        "carbohydrate_g": 9.58,
+        "sugars_g": 4.74,
+        "fiber_g": 2.8,
+        "sodium_mg": 69.0
+      },
+      "measures": [
+        {
+          "label": "cup chopped",
+          "grams_per_unit": 128.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 128.0
+        },
+        {
+          "label": "cup grated",
+          "grams_per_unit": 110.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 110.0
+        },
+        {
+          "label": "cup strips or slices",
+          "grams_per_unit": 122.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 122.0
+        },
+        {
+          "label": "large (7-1/4\" to 8-/1/2\" long)",
+          "grams_per_unit": 72.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 72.0
+        },
+        {
+          "label": "medium",
+          "grams_per_unit": 61.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 61.0
+        },
+        {
+          "label": "small (5-1/2\" long)",
+          "grams_per_unit": 50.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 50.0
+        },
+        {
+          "label": "slice",
+          "grams_per_unit": 3.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 3.0
+        },
+        {
+          "label": "strip large (3\" long)",
+          "grams_per_unit": 7.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 7.0
+        },
+        {
+          "label": "strip medium",
+          "grams_per_unit": 4.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 4.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "potato_raw",
+      "name": "Potato, flesh and skin, raw",
+      "fdc_id": 170026,
+      "fdc_description": "Potatoes, flesh and skin, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 77.0,
+        "protein_g": 2.05,
+        "fat_g": 0.09,
+        "saturated_fat_g": 0.025,
+        "carbohydrate_g": 17.49,
+        "sugars_g": 0.82,
+        "fiber_g": 2.1,
+        "sodium_mg": 6.0
+      },
+      "measures": [
+        {
+          "label": "cup, diced",
+          "grams_per_unit": 150.0,
+          "usda_amount": 0.5,
+          "usda_gram_weight": 75.0
+        },
+        {
+          "label": "Potato large (3\" to 4-1/4\" dia)",
+          "grams_per_unit": 369.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 369.0
+        },
+        {
+          "label": "Potato medium (2-1/4\" to 3-1/4\" dia)",
+          "grams_per_unit": 213.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 213.0
+        },
+        {
+          "label": "Potato small (1-3/4\" to 2-1/2\" dia)",
+          "grams_per_unit": 170.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 170.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "tomato_raw",
+      "name": "Tomato, red, ripe, raw",
+      "fdc_id": 170457,
+      "fdc_description": "Tomatoes, red, ripe, raw, year round average",
+      "nutrients_per_100g": {
+        "energy_kcal": 18.0,
+        "protein_g": 0.88,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.028,
+        "carbohydrate_g": 3.89,
+        "sugars_g": 2.63,
+        "fiber_g": 1.2,
+        "sodium_mg": 5.0
+      },
+      "measures": [
+        {
+          "label": "cup cherry tomatoes",
+          "grams_per_unit": 149.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 149.0
+        },
+        {
+          "label": "cup, chopped or sliced",
+          "grams_per_unit": 180.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 180.0
+        },
+        {
+          "label": "Italian tomato",
+          "grams_per_unit": 62.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 62.0
+        },
+        {
+          "label": "cherry",
+          "grams_per_unit": 17.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 17.0
+        },
+        {
+          "label": "large whole (3\" dia)",
+          "grams_per_unit": 182.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 182.0
+        },
+        {
+          "label": "medium whole (2-3/5\" dia)",
+          "grams_per_unit": 123.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 123.0
+        },
+        {
+          "label": "slice, medium (1/4\" thick)",
+          "grams_per_unit": 20.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 20.0
+        },
+        {
+          "label": "plum tomato",
+          "grams_per_unit": 62.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 62.0
+        },
+        {
+          "label": "small whole (2-2/5\" dia)",
+          "grams_per_unit": 91.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 91.0
+        },
+        {
+          "label": "slice, thick/large (1/2\" thick)",
+          "grams_per_unit": 27.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 27.0
+        },
+        {
+          "label": "wedge (1/4 of medium tomato)",
+          "grams_per_unit": 31.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 31.0
+        },
+        {
+          "label": "slice, thin/small",
+          "grams_per_unit": 15.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 15.0
+        },
+        {
+          "label": "NLEA serving",
+          "grams_per_unit": 148.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 148.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "spinach_raw",
+      "name": "Spinach, raw",
+      "fdc_id": 168462,
+      "fdc_description": "Spinach, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 23.0,
+        "protein_g": 2.86,
+        "fat_g": 0.39,
+        "saturated_fat_g": 0.063,
+        "carbohydrate_g": 3.63,
+        "sugars_g": 0.42,
+        "fiber_g": 2.2,
+        "sodium_mg": 79.0
+      },
+      "measures": [
+        {
+          "label": "cup",
+          "grams_per_unit": 30.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 30.0,
+          "volume_ml": 236.5882365
+        },
+        {
+          "label": "bunch",
+          "grams_per_unit": 340.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 340.0
+        },
+        {
+          "label": "leaf",
+          "grams_per_unit": 10.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 10.0
+        },
+        {
+          "label": "package (10 oz)",
+          "grams_per_unit": 284.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 284.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    },
+    {
+      "food_id": "onion_raw",
+      "name": "Onion, raw",
+      "fdc_id": 170000,
+      "fdc_description": "Onions, raw",
+      "nutrients_per_100g": {
+        "energy_kcal": 40.0,
+        "protein_g": 1.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.042,
+        "carbohydrate_g": 9.34,
+        "sugars_g": 4.24,
+        "fiber_g": 1.7,
+        "sodium_mg": 4.0
+      },
+      "measures": [
+        {
+          "label": "cup, chopped",
+          "grams_per_unit": 160.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 160.0
+        },
+        {
+          "label": "cup, sliced",
+          "grams_per_unit": 115.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 115.0
+        },
+        {
+          "label": "tbsp chopped",
+          "grams_per_unit": 10.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 10.0
+        },
+        {
+          "label": "large",
+          "grams_per_unit": 150.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 150.0
+        },
+        {
+          "label": "slice, large (1/4\" thick)",
+          "grams_per_unit": 38.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 38.0
+        },
+        {
+          "label": "medium (2-1/2\" dia)",
+          "grams_per_unit": 110.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 110.0
+        },
+        {
+          "label": "slice, medium (1/8\" thick)",
+          "grams_per_unit": 14.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 14.0
+        },
+        {
+          "label": "small",
+          "grams_per_unit": 70.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 70.0
+        },
+        {
+          "label": "slice, thin",
+          "grams_per_unit": 9.0,
+          "usda_amount": 1.0,
+          "usda_gram_weight": 9.0
+        },
+        {
+          "label": "rings",
+          "grams_per_unit": 6.0,
+          "usda_amount": 10.0,
+          "usda_gram_weight": 60.0
+        }
+      ],
+      "allergens": {
+        "contains": [],
+        "may_contain": [],
+        "complete": true
+      },
+      "animal_derived": {
+        "categories": [],
+        "complete": true
+      },
+      "curation_note": ""
+    }
+  ]
+}

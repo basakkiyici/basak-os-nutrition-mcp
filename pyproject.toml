@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "basak-os-nutrition-mcp"
+version = "0.1.0"
+description = "Deterministic nutrition calculation and dietary validation tools for AI assistants, served over the Model Context Protocol."
+readme = "README.md"
+requires-python = ">=3.10"
+# NOTE: no `license` field and no LICENSE file yet. The licence (recommendation: Apache-2.0) is
+# pending the maintainer's explicit approval. Add `license = "..."` and `license-files` when decided.
+authors = [{ name = "basakkiyici" }]
+keywords = ["mcp", "model-context-protocol", "nutrition", "dietetics", "healthcare", "responsible-ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Healthcare Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "pydantic>=2.12,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pip-audit>=2.7",
+    "pip-licenses>=5",
+    "build>=1.2",
+]
+
+[project.scripts]
+basak-nutrition-mcp = "basak_nutrition_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/basakkiyici/basak-os-nutrition-mcp"
+Issues = "https://github.com/basakkiyici/basak-os-nutrition-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/basak_nutrition_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "scripts", "README.md", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "S"]
+ignore = ["S101"]  # asserts are used for type narrowing and in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"scripts/*" = ["S"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = ["integration: starts the server as a subprocess and talks MCP over stdio"]
+
+[tool.coverage.run]
+source = ["basak_nutrition_mcp"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

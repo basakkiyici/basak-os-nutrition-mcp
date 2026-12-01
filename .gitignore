@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Secrets / environment: must never be committed
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Local data that must never be committed (patient or client records, exports, backups)
+private/
+imports/
+exports/
+backups/
+*.sqlite
+*.sqlite3
+*.db
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local tooling
+.claude/
