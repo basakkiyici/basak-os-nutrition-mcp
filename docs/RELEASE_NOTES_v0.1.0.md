@@ -27,7 +27,7 @@ describe the *provided data* and never claim safety. Every result carries citati
 - Independent exact-`Decimal` oracle comparisons: BMR (451,968 grid cases), TDEE, BMI, macros, recipe: 0 mismatches
 - Bundled USDA values re-verified against the raw USDA CSV (240 values, 115 measures): 0 mismatches
 - ruff and mypy `--strict` clean; `pip-audit` clean; permissive-only runtime dependency licenses; secret scan clean
-- Tested on Python 3.11 and 3.15; statically type-checked for 3.11–3.14; **CI on GitHub has not run yet**
+- Tests pass on Python 3.11–3.14 in GitHub Actions (and 3.15 locally on an earlier commit)
 - Real Claude Code session verified against the server; Claude Desktop **not** verified
 - Formula sources: primary text checked for Mifflin and Harris–Benedict 1919; secondary-only for Roza–Shizgal coefficients,
   WHO thinness grades and IOM AMDR (see docs/SCIENTIFIC_REFERENCES.md)
