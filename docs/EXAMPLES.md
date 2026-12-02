@@ -409,7 +409,7 @@ Output:
         {
           "allergen": "sesame",
           "status": "unknown",
-          "reason": "allergen declaration is not complete (composite or unverified product)"
+          "reason": "bundled classification is pending dietitian review; an unlisted allergen or origin cannot be treated as absent"
         }
       ]
     },
@@ -425,13 +425,13 @@ Output:
       "findings": [
         {
           "allergen": "peanut",
-          "status": "no_known_conflict",
-          "reason": "declaration is complete and does not list this allergen"
+          "status": "unknown",
+          "reason": "bundled classification is pending dietitian review; an unlisted allergen or origin cannot be treated as absent"
         },
         {
           "allergen": "sesame",
-          "status": "no_known_conflict",
-          "reason": "declaration is complete and does not list this allergen"
+          "status": "unknown",
+          "reason": "bundled classification is pending dietitian review; an unlisted allergen or origin cannot be treated as absent"
         }
       ]
     },
@@ -457,6 +457,8 @@ Output:
   ],
   "unresolved": [
     "Peanut butter, smooth, with salt: sesame",
+    "Rice, white, long-grain, cooked, enriched: peanut",
+    "Rice, white, long-grain, cooked, enriched: sesame",
     "house sauce: peanut",
     "house sauce: sesame"
   ]
@@ -512,8 +514,8 @@ Output:
             "source": "USDA FoodData Central SR Legacy, FDC id 171287",
             "fdc_id": 171287
           },
-          "status": "compatible_per_provided_data",
-          "reason": "origin declaration is complete and lists no excluded category"
+          "status": "unknown",
+          "reason": "bundled classification is pending dietitian review; an unlisted allergen or origin cannot be treated as absent"
         },
         {
           "item": "Cheddar cheese",
@@ -525,7 +527,7 @@ Output:
             "fdc_id": 173414
           },
           "status": "unknown",
-          "reason": "animal-origin declaration is not complete (composite or unverified product)"
+          "reason": "bundled classification is pending dietitian review; an unlisted allergen or origin cannot be treated as absent"
         },
         {
           "item": "Chicken breast, skinless, boneless, raw",
@@ -603,7 +605,8 @@ Output:
   "limitation": null,
   "warnings": [
     "No cooking retention or yield factors are applied: values are those of the ingredients as entered. Cooking, draining and losses change nutrient content and weight.",
-    "per_100g uses the sum of ingredient weights; supply cooked_weight_g for per-100 g of the finished dish."
+    "per_100g uses the sum of ingredient weights; supply cooked_weight_g for per-100 g of the finished dish.",
+    "Allergen and animal-origin tags on bundled foods are project-curated, not USDA data, and are currently PENDING dietitian review."
   ],
   "tool": "calculate_recipe_nutrition",
   "recipe_name": "Pancake batter",
@@ -740,8 +743,13 @@ Output:
       "wheat"
     ],
     "may_contain": [],
-    "unresolved_ingredients": [],
-    "declaration_complete": true
+    "unresolved_ingredients": [
+      "Wheat flour, all-purpose, enriched, bleached",
+      "Milk, whole (3.25% milkfat)",
+      "Egg, whole, raw",
+      "Butter, salted"
+    ],
+    "declaration_complete": false
   }
 }
 ```
@@ -875,6 +883,13 @@ Output:
         {
           "day": "Monday",
           "meal": "Breakfast",
+          "item": "Oats, regular and quick, dry",
+          "status": "unknown",
+          "reason": "bundled classification is pending dietitian review; an unlisted allergen or origin cannot be treated as absent"
+        },
+        {
+          "day": "Monday",
+          "meal": "Breakfast",
           "item": "Milk, whole (3.25% milkfat)",
           "status": "known_conflict",
           "reason": "declared as containing milk"
@@ -885,6 +900,13 @@ Output:
       "check": "diet:vegan",
       "status": "conflict",
       "flags": [
+        {
+          "day": "Monday",
+          "meal": "Breakfast",
+          "item": "Oats, regular and quick, dry",
+          "status": "unknown",
+          "reason": "bundled classification is pending dietitian review; an unlisted allergen or origin cannot be treated as absent"
+        },
         {
           "day": "Monday",
           "meal": "Breakfast",

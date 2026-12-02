@@ -169,6 +169,7 @@ def test_allergen_and_diet_restrictions_flag_the_offending_items() -> None:
     assert r.days[0].target_checks == []
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_clear_restrictions_pass() -> None:
     req = plan(
         [item("rice_white_cooked", 100), item("lentils_cooked", 100)],

@@ -5,8 +5,11 @@ from __future__ import annotations
 import json
 from importlib import resources
 
+import pytest
+
+from basak_nutrition_mcp import foods
 from basak_nutrition_mcp.allergens import CheckAllergensRequest, check_allergens
-from basak_nutrition_mcp.common import AllergenInfo, CustomFood, FoodRef, PortionAmount
+from basak_nutrition_mcp.common import ALLERGEN_VALUES, AllergenInfo, CustomFood, FoodRef, PortionAmount
 from basak_nutrition_mcp.diet import CheckDietaryConstraintsRequest, check_dietary_constraints
 from basak_nutrition_mcp.foods import search_foods
 from basak_nutrition_mcp.meal_plan import (
@@ -18,6 +21,7 @@ from basak_nutrition_mcp.meal_plan import (
     Restrictions,
     validate_meal_plan,
 )
+from basak_nutrition_mcp.references import cite
 
 DATA = json.loads(
     (resources.files("basak_nutrition_mcp") / "data" / "foods_usda_sr_legacy_sample.json").read_text("utf-8")
@@ -46,6 +50,7 @@ def test_sugar_origin_is_not_marked_complete() -> None:
     assert r.patterns[0].items[0].status == "unknown"
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_gluten_check_never_implies_coeliac_suitability() -> None:
     r = check_allergens(CheckAllergensRequest(items=[FoodRef(food_id="rice_white_raw")], avoid=["gluten"]))
     assert r.overall_status == "no_known_conflicts_in_provided_data"
@@ -95,3 +100,22 @@ def test_meal_plan_carries_the_same_notes() -> None:
     )
     w = " ".join(validate_meal_plan(plan).warnings)
     assert "PENDING" in w and "lactose" in w and "coeliac" in w
+
+
+def test_unreviewed_bundled_foods_never_return_a_clear_result() -> None:
+    items = [FoodRef(food_id=food_id) for food_id in foods._load()[1]]
+    assert len(items) == 30
+    allergens = check_allergens(CheckAllergensRequest(items=items, avoid=list(ALLERGEN_VALUES)))
+    statuses = {f.status for item in allergens.items for f in item.findings}
+    assert "no_known_conflict" not in statuses
+    assert {"known_conflict", "unknown"} <= statuses
+    diets = check_dietary_constraints(
+        CheckDietaryConstraintsRequest(
+            items=items, patterns=["vegan", "vegetarian", "pescatarian", "gluten_free", "dairy_free"]
+        )
+    )
+    assert "compatible_per_provided_data" not in {f.status for p in diets.patterns for f in p.items}
+
+
+def test_roza_shizgal_output_carries_secondary_source_caveat() -> None:
+    assert "secondary sources only" in cite("roza_shizgal_1984")[0].citation

@@ -37,3 +37,6 @@ backups/
 
 # Local tooling
 .claude/
+
+# macOS metadata written on external (non-APFS) volumes
+._*

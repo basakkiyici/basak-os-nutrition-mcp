@@ -47,6 +47,9 @@ PENDING_REVIEW_WARNING = (
     "Allergen and animal-origin tags on bundled foods are project-curated, not USDA data, and are currently "
     "PENDING dietitian review."
 )
+PENDING_REVIEW_REASON = (
+    "bundled classification is pending dietitian review; an unlisted allergen or origin cannot be treated as absent"
+)
 GLUTEN_NOTE = (
     "'no_known_conflict' for gluten means only that no gluten-containing ingredient is declared in the data. It is "
     "not evidence that a food is suitable for coeliac disease: gluten cross-contact (e.g. oats, shared equipment) "
@@ -79,6 +82,8 @@ def evaluate_allergen(food: ResolvedFood | None, allergen: str) -> tuple[Allerge
         return "unknown", "gluten is declared but the cereal is not specified; wheat cannot be excluded"
     if allergen in may or (allergen == "gluten" and "wheat" in may):
         return "possible_cross_contact", f"precautionary 'may contain' declaration for {allergen}"
+    if food.curation_pending_review:
+        return "unknown", PENDING_REVIEW_REASON
     if info.complete:
         return "no_known_conflict", "declaration is complete and does not list this allergen"
     return "unknown", "allergen declaration is not complete (composite or unverified product)"

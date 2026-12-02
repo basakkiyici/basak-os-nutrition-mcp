@@ -119,6 +119,7 @@ def test_unknown_food_id_is_an_error() -> None:
         calculate_recipe_nutrition(RecipeRequest(servings=1, ingredients=[ing("not_a_food", 100)]))
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_allergen_rollup() -> None:
     r = calculate_recipe_nutrition(
         RecipeRequest(

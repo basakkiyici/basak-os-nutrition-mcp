@@ -32,6 +32,7 @@ describe the *provided data* and never claim safety. Every result carries citati
 - Formula sources: primary text checked for Mifflin and Harris–Benedict 1919; secondary-only for Roza–Shizgal coefficients,
   WHO thinness grades and IOM AMDR (see docs/SCIENTIFIC_REFERENCES.md)
 - Allergen / animal-origin tags are project-curated and **pending dietitian review**
+- Bundled foods pending dietitian review never return `no_known_conflict` or `compatible_per_provided_data`: recorded conflicts are reported, everything else is `unknown`.
 
 ## Known limitations
 Adult-only methods · 30-food illustrative dataset with project-curated allergen tags · no cooking factors ·

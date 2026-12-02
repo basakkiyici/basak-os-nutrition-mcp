@@ -29,7 +29,8 @@ _ALL: tuple[Citation, ...] = (
     Citation(
         id="roza_shizgal_1984",
         citation="Roza AM, Shizgal HM. The Harris Benedict equation reevaluated: resting energy "
-        "requirements and the body cell mass. Am J Clin Nutr. 1984;40(1):168-182.",
+        "requirements and the body cell mass. Am J Clin Nutr. 1984;40(1):168-182. "
+        "(Coefficients corroborated by secondary sources only; not verified against the primary text.)",
         url="https://pubmed.ncbi.nlm.nih.gov/6741850/",
     ),
     Citation(

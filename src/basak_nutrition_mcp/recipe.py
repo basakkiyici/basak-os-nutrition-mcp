@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from .aggregate import NutrientAmounts, RawAmounts, aggregate, to_amounts
+from .allergens import PENDING_REVIEW_WARNING
 from .common import (
     Allergen,
     FoodRef,
@@ -129,11 +130,14 @@ def calculate_recipe_nutrition(req: RecipeRequest) -> RecipeResult:
     unresolved: list[str] = []
     for line in lines:
         info = line.food.allergens
-        if info is None or not info.complete:
+        if info is None or not info.complete or line.food.curation_pending_review:
             unresolved.append(line.label)
         if info is not None:
             contains.update(info.contains)
             may.update(info.may_contain)
+
+    if any(line.food.curation_pending_review for line in lines):
+        warnings.append(PENDING_REVIEW_WARNING)
 
     return RecipeResult(
         recipe_name=req.name,

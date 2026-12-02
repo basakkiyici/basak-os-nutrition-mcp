@@ -30,6 +30,7 @@ for any clinical, dietary-prescription, or allergen-safety decision.
   (e.g. oats, shared equipment) and gluten-free labelling thresholds are not assessed.
 - **Milk:** the `milk` allergen means milk-*protein* allergy. Lactose intolerance is a different condition; lactose content is not
   modelled, and lactose-free dairy still contains milk protein.
+- **Fail-closed while unreviewed:** Bundled foods pending dietitian review never return `no_known_conflict` or `compatible_per_provided_data`: recorded conflicts are reported, everything else is `unknown`.
 - **Review status:** every bundled allergen / animal-origin tag is **pending dietitian review**. Tags are project-curated and are
   not USDA data.
 - Religious certification (halal / kosher) is out of scope.

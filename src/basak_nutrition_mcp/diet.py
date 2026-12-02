@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 from .allergens import (
     GLUTEN_NOTE,
     MILK_NOTE,
+    PENDING_REVIEW_REASON,
     PENDING_REVIEW_WARNING,
     evaluate_allergen,
     item_label,
@@ -58,6 +59,8 @@ def evaluate_pattern(food: ResolvedFood | None, pattern: str) -> tuple[DietStatu
     hit: list[AnimalCategory] = [c for c in info.categories if c in _EXCLUDED[pattern]]
     if hit:
         return "conflict", f"contains animal-origin category: {', '.join(hit)}"
+    if food.curation_pending_review:
+        return "unknown", PENDING_REVIEW_REASON
     if info.complete:
         return "compatible_per_provided_data", "origin declaration is complete and lists no excluded category"
     return "unknown", "animal-origin declaration is not complete (composite or unverified product)"

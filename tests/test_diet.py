@@ -16,6 +16,7 @@ def by_pattern(result) -> dict[str, dict[str, str]]:
 F = FoodRef
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_vegan_conflicts() -> None:
     r = run(
         [
@@ -36,6 +37,7 @@ def test_vegan_conflicts() -> None:
     assert r.patterns[0].overall_status == "conflicts_found"
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_vegetarian_allows_dairy_egg_honey_but_not_meat_or_fish() -> None:
     items = [
         F(food_id=i)
@@ -55,6 +57,7 @@ def test_vegetarian_allows_dairy_egg_honey_but_not_meat_or_fish() -> None:
     assert len(ok) == 3 and len(bad) == 4
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_pescatarian_allows_fish_and_shellfish() -> None:
     s = by_pattern(
         run(
@@ -73,6 +76,7 @@ def test_pescatarian_allows_fish_and_shellfish() -> None:
     assert s["Beef, ground, 85% lean, raw"] == "conflict"
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_dairy_free() -> None:
     s = by_pattern(
         run([F(food_id="butter_salted"), F(food_id="cheddar_cheese"), F(food_id="olive_oil")], ["dairy_free"])
@@ -81,6 +85,7 @@ def test_dairy_free() -> None:
     assert s["Olive oil"] == "compatible_per_provided_data"
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_gluten_free_uses_allergen_engine() -> None:
     s = by_pattern(
         run(
@@ -131,6 +136,7 @@ def test_custom_food_with_complete_origin_data() -> None:
     assert by_pattern(run([partial], ["vegetarian"]))["vegetarian"]["Soup"] == "unknown"
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_multiple_patterns_reported_separately() -> None:
     r = run([F(food_id="honey")], ["vegan", "vegetarian"])
     assert {p.pattern: p.overall_status for p in r.patterns} == {

@@ -24,6 +24,7 @@ def test_known_conflict() -> None:
     assert r.known_conflicts == ["Milk, whole (3.25% milkfat): milk"]
 
 
+@pytest.mark.usefixtures("simulate_reviewed")
 def test_complete_declaration_without_allergen_is_no_known_conflict_not_safe() -> None:
     r = check([FoodRef(food_id="rice_white_cooked")], ["peanut", "milk"])
     assert r.overall_status == "no_known_conflicts_in_provided_data"

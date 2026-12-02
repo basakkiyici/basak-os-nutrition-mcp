@@ -51,7 +51,7 @@ Also provided: server instructions that tell the model not to invent values, and
 | Calculation correctness vs. independent exact-decimal oracles (BMR 451,968 grid cases, TDEE, BMI, macros, recipe) | Verified, 0 mismatches |
 | Formula coefficients vs. primary sources | Mifflin (both forms) and Harris–Benedict 1919: verified in primary text. Roza–Shizgal 1984 coefficients, WHO thinness grades, IOM AMDR: corroborated by secondary sources only. See [references](docs/SCIENTIFIC_REFERENCES.md) |
 | Bundled USDA values vs. raw USDA CSV | All 240 values and 115 household measures match exactly |
-| Allergen / animal-origin tags | **Project-curated; pending dietitian review** |
+| Allergen / animal-origin tags | **Project-curated; pending dietitian review** (unreviewed foods never return a clear result) |
 | Tested Python versions | 3.11 and 3.15 (local); static type-check for 3.11–3.14; CI matrix 3.11–3.14 is **pending** (never run) |
 | Claude Desktop / Claude Code integration | See [docs/INSTALLATION.md](docs/INSTALLATION.md) for the exact status |
 | Clinical validation | None |
