@@ -42,8 +42,8 @@ uvicorn, httpx2, click, idna, sse-starlette), Apache-2.0 (opentelemetry-api, pyt
 Apache-2.0 OR BSD-3-Clause (cryptography), MIT-0 (cffi), PSF-2.0 (typing_extensions). No copyleft in the runtime closure.
 `pip-audit` reported no known vulnerabilities at the time of checking.
 
-## Components needing additional approval
-- **Project license** (see [LICENSE_RECOMMENDATION.md](LICENSE_RECOMMENDATION.md)): Apache-2.0 files are present but the choice and the copyright-holder identity require the owner's confirmation before publication.
+## License and components needing approval
+- **Project license** (see [LICENSE_RECOMMENDATION.md](LICENSE_RECOMMENDATION.md)): Apache-2.0, copyright Başak Kıyıcı, confirmed by the owner. Third-party material keeps its own terms.
 - **Any future data source** (national food composition tables, e.g. TürKomp or CIQUAL) must be checked for license terms
   before inclusion; many are free to use but restrict redistribution.
-- **Trademark**: "BAŞAK OS" is a private-project name; decide whether the public repository may use it and under which terms.
+- **Name**: the owner approved the public name "BAŞAK OS Nutrition MCP". No trademark registration or exclusive right is claimed.
