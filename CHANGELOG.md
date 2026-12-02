@@ -5,13 +5,13 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Changed
+## [0.1.0] - 2026-12-02, experimental developer preview (GitHub pre-release)
+
+### Changed before release
 - Bundled foods pending dietitian review fail closed: recorded conflicts are reported, otherwise `unknown`.
 
-### Fixed
+### Fixed before release
 - The Roza-Shizgal citation now states that its coefficients are verified by secondary sources only.
-
-## [0.1.0], release candidate (pending maintainer approval)
 
 ### Added
 - MCP server (`basak-nutrition-mcp`, stdio) built on the official MCP Python SDK 2.x.

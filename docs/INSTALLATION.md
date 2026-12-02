@@ -3,7 +3,7 @@
 The server is **not yet published on PyPI**. Install from a clone of the repository. Requires Python ≥ 3.11 (the MCP SDK documentation states Python 3.11+).
 
 ```bash
-git clone https://github.com/basakkiyici/basak-os-nutrition-mcp.git
+git clone --branch v0.1.0 https://github.com/basakkiyici/basak-os-nutrition-mcp.git
 cd basak-os-nutrition-mcp
 python3 -m venv .venv
 .venv/bin/pip install .
@@ -46,7 +46,7 @@ Or commit a project-scoped `.mcp.json`:
 }
 ```
 
-### Integration verification status (2026-12-01)
+### Integration verification status (2026-12-01, on a pre-release commit)
 
 | Client | Status | Evidence |
 |---|---|---|

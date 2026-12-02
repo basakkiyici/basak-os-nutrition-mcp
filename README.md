@@ -3,7 +3,7 @@
 Deterministic nutrition calculation and dietary validation tools for AI assistants, served over the
 [Model Context Protocol](https://modelcontextprotocol.io) (MCP).
 
-> **Status: v0.1.0, experimental developer preview (release candidate, not yet released).**
+> **Status: v0.1.0, experimental developer preview (GitHub pre-release; not on PyPI).**
 > Research and decision-support software for developers. **Not a medical device, not clinically validated, not
 > production-ready.** See [Privacy and clinical limitations](docs/PRIVACY_AND_LIMITATIONS.md).
 
@@ -82,7 +82,7 @@ mandatory). No private or patient data is included: see [docs/DATA_GOVERNANCE.md
 Requires Python ≥ 3.11.
 
 ```bash
-git clone https://github.com/basakkiyici/basak-os-nutrition-mcp.git
+git clone --branch v0.1.0 https://github.com/basakkiyici/basak-os-nutrition-mcp.git
 cd basak-os-nutrition-mcp
 python -m venv .venv && source .venv/bin/activate
 pip install .
